@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "sh scripts/test.sh",
+    "build:release": "node scripts/build-release.mjs",
     "preview": "python scripts/preview.py"
   }
 }

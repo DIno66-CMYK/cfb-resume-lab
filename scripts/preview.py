@@ -15,7 +15,8 @@ class Preview(SimpleHTTPRequestHandler):
             return super().do_GET()
         if self.path == "/seasons/index.json":
             content = json.dumps([{"id": "preview", "label": f"{self.snapshot['season']} season",
-                                   "notice": "Private validation preview. Redistribution rights are pending."}]).encode()
+                                   "preview": True,
+                                   "notice": "Private preview with game-by-game results and adjustable weights."}]).encode()
         elif self.path == "/seasons/preview.json":
             content = json.dumps(self.snapshot).encode()
         else:
@@ -34,6 +35,8 @@ if __name__ == "__main__":
     parser.add_argument("--snapshot", type=Path)
     args = parser.parse_args()
     if args.snapshot:
+        if args.bind not in ("127.0.0.1", "localhost"):
+            parser.error("a game-level snapshot requires a loopback bind")
         Preview.snapshot = json.loads(args.snapshot.read_text())
     handler = partial(Preview, directory=str(ROOT / "public"))
     ThreadingHTTPServer((args.bind, args.port), handler).serve_forever()

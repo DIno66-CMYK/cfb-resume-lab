@@ -65,7 +65,8 @@ def exercise(page):
     assert not errors, errors
 
 with sync_playwright() as playwright:
-    browser = (playwright.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+    browser = (playwright.chromium.launch(executable_path=os.environ.get("CFB_CHROMIUM", "/usr/bin/chromium"),
+                                          args=["--no-sandbox"])
                if ENGINE == "chromium" else playwright.webkit.launch())
     for profile, setup in [("desktop", {"viewport": {"width": 1440, "height": 900}}),
                            ("iPhone 13", playwright.devices["iPhone 13"])]:

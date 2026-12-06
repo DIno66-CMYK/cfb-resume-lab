@@ -22,13 +22,14 @@
     <nav aria-label="Dashboard">
       <button data-page="national" aria-pressed="true">Rankings</button>
       <button data-page="conference" aria-pressed="false">Conferences</button>
-      <button data-page="teams" aria-pressed="false">Team résumés</button>
+      <button data-page="teams" data-preview-only aria-pressed="false" hidden>Team résumés</button>
       <button data-page="playoff" aria-pressed="false">CFP</button>
       <button data-page="method" aria-pressed="false">Methodology</button>
     </nav>
     <section id="national" aria-labelledby="national-title">
       <h2 id="national-title">National rankings</h2>
-      <details class="panel" open>
+      <p id="fixed-weights" hidden></p>
+      <details class="panel" data-preview-only hidden open>
         <summary>Ranking weights</summary>
         <div id="weights" class="grid"></div>
         <button type="button" id="reset">Reset weights</button>
@@ -44,9 +45,11 @@
       <h2 id="conference-title">Conference strength</h2>
       <p>Cross-conference FBS results adjusted for opponent quality, venue and sample size.</p>
       <div id="conference-data"></div>
-      <h3>Head-to-head records</h3>
-      <div class="toolbar"><label>Conference <select id="conference-filter"></select></label></div>
-      <div id="conference-matrix"></div>
+      <div data-preview-only hidden>
+        <h3>Head-to-head records</h3>
+        <div class="toolbar"><label>Conference <select id="conference-filter"></select></label></div>
+        <div id="conference-matrix"></div>
+      </div>
     </section>
     <section id="teams" aria-labelledby="teams-title" hidden>
       <h2 id="teams-title">Team résumés</h2>
@@ -58,11 +61,13 @@
     </section>
     <section id="playoff" aria-labelledby="playoff-title" hidden>
       <h2 id="playoff-title">College Football Playoff</h2>
-      <div class="toolbar">
-        <label>Playoff field <select id="field"><option value="official">Official CFP</option><option value="lab">Résumé Lab</option></select></label>
-        <button id="clear-picks" type="button">Reset picks</button>
+      <div data-preview-only hidden>
+        <div class="toolbar">
+          <label>Playoff field <select id="field"><option value="official">Official CFP</option><option value="lab">Résumé Lab</option></select></label>
+          <button id="clear-picks" type="button">Reset picks</button>
+        </div>
+        <div id="bracket-data"></div>
       </div>
-      <div id="bracket-data"></div>
       <h3>Official CFP vs. Résumé Lab</h3>
       <div id="cfp-compare"></div>
     </section>
@@ -75,8 +80,10 @@
         <p>A hard loss may cost less than an easy loss. Every loss contributes zero or less at all supported settings. Strength of schedule is displayed as mean opponent quality. Conference standings, playoff rankings and preseason ratings never enter team scores.</p>
         <h3>Conference strength</h3>
         <p>For every FBS game between different affiliations, subtract the expected win credit from 1 for a win or 0 for a loss. Divide the conference’s sum by its number of games plus 12. Power Four membership is used for descriptive splits and applicable CFP rules.</p>
-        <h3>Playoff</h3>
-        <p>The 2026 model places the four designated conference champions and the top Group of Six team in the field. It reserves a bid for Notre Dame if ranked in the top 12. Remaining bids and seed order follow the chosen ranking. Select winners to advance them through the fixed bracket.</p>
+        <div data-preview-only hidden>
+          <h3>Playoff</h3>
+          <p>The 2026 model places the four designated conference champions and the top Group of Six team in the field. It reserves a bid for Notre Dame if ranked in the top 12. Remaining bids and seed order follow the chosen ranking. Select winners to advance them through the fixed bracket.</p>
+        </div>
         <div id="sources"></div>
       </div>
     </section>

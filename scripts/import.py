@@ -74,11 +74,11 @@ def main():
     parser.add_argument("schedule", type=Path)
     parser.add_argument("settings", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--redistribution-source", help="Documented permission or licensed dataset source")
+    parser.add_argument("--redistribution-source", help="Record the dataset's documented source in the snapshot")
     args = parser.parse_args()
     public = Path(__file__).resolve().parents[1] / "public"
-    if args.output.resolve().is_relative_to(public) and not args.redistribution_source:
-        parser.error("public output requires a documented redistribution source")
+    if args.output.resolve().is_relative_to(public):
+        parser.error("game-level snapshots must be stored outside public/")
     with args.schedule.open(encoding="utf-8-sig", newline="") as source:
         data, conflicts = normalize(list(csv.DictReader(source)), json.loads(args.settings.read_text()))
     data["source"] = args.redistribution_source or "User-provided schedule export. For private validation."

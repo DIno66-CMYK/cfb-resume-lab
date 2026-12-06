@@ -5,6 +5,7 @@ const weights = { ...defaults };
 const labels = { results: 'Game results', opponents: 'Opponent and venue adjustment', margin: 'Scoring margin' };
 const picks = {};
 let data, prepared, league, rankings, currentPage = 'national', manifest;
+let isPreview = false;
 
 function el(tag, value, attrs = {}) {
   const node = document.createElement(tag);
@@ -41,7 +42,7 @@ const result = g => `${g.win ? 'W' : 'L'} ${g.pf}–${g.pa}`;
 const clearPicks = () => Object.keys(picks).forEach(id => delete picks[id]);
 const ranked = id => rankings.find(r => r.id === id);
 const findTeam = team => prepared.fbs.find(id => name(id) === team);
-const playedOrder = () => rankings.filter(row => row.games).map(row => row.id);
+const playedOrder = () => rankings.filter(row => row.gamesPlayed).map(row => row.id);
 
 function show(page) {
   currentPage = page;
@@ -56,11 +57,15 @@ function show(page) {
 function national() {
   const query = get('query').value.trim().toLocaleLowerCase();
   const groupFilter = get('filter').value;
-  const rows = rankings.filter(r => (!groupFilter || group(r.id) === groupFilter) && name(r.id).toLocaleLowerCase().includes(query));
-  const content = rows.map(r => {
-    const team = el('button', name(r.id), { type: 'button' });
-    team.onclick = () => { get('team-a').value = r.id; show('teams'); get('team-a').focus(); };
-    return [r.rank, team, group(r.id), r.record, r.games ? score(r.score) : '—', r.games ? pct(r.sos) : '—'];
+  const rows = rankings.filter(r => (!groupFilter || r.conference === groupFilter) && r.team.toLocaleLowerCase().includes(query));
+  const content = rows.map(row => {
+    let team = row.team;
+    if (isPreview) {
+      team = el('button', row.team, { type: 'button' });
+      team.onclick = () => { get('team-a').value = row.id; show('teams'); get('team-a').focus(); };
+    }
+    return [row.rank, team, row.conference, row.record, row.gamesPlayed ? score(row.score) : '—',
+      row.gamesPlayed ? pct(row.scheduleQuality) : '—'];
   });
   get('national-table').replaceChildren(content.length
     ? table('National rankings', ['Rank', 'Team', 'Conference', 'W–L', 'Score', 'Schedule quality'], content, [2, 5])
@@ -68,13 +73,16 @@ function national() {
 }
 
 function conference() {
-  const from = get('conference-filter').value;
-  const cross = league.crossTier;
+  const cross = isPreview ? { count: league.crossTier.length, record: record(league.crossTier) } : league.powerFour;
+  const total = isPreview ? league.sample.length / 2 : league.crossConferenceGames;
   get('conference-data').replaceChildren(
-    el('p', `Power Four vs. other FBS teams: ${record(cross)} across ${cross.length} games (includes independents).`),
+    el('p', `${total} completed FBS games between different conferences or independent affiliations.`),
+    el('p', `Power Four vs. other FBS teams: ${cross.record} across ${cross.count} games (includes independents).`),
     table('Conference strength', ['Rank', 'Conference', 'W–L', 'Games', 'Adjusted'], league.strength.map((r, i) =>
       [i + 1, r.group, r.record, r.count, r.count ? pct(r.rating) : '—']))
   );
+  if (!isPreview) return;
+  const from = get('conference-filter').value;
   get('conference-matrix').replaceChildren(table(`${from} head-to-head records`, ['Opponent conference', 'W–L', 'Games'],
     league.groups.filter(g => g !== from).map(other => {
       const games = league.sample.filter(g => g.group === from && g.other === other);
@@ -85,7 +93,7 @@ function conference() {
 function teamCard(id) {
   const row = ranked(id);
   const panel = el('article');
-  panel.append(el('h3', name(id)), el('p', `No. ${row.rank} · ${group(id)} · ${row.record} · Score ${row.games ? score(row.score) : '—'} · Schedule quality ${row.games ? pct(row.sos) : '—'}`));
+  panel.append(el('h3', name(id)), el('p', `No. ${row.rank} · ${group(id)} · ${row.record} · Score ${row.gamesPlayed ? score(row.score) : '—'} · Schedule quality ${row.gamesPlayed ? pct(row.scheduleQuality) : '—'}`));
   panel.append(table(`${name(id)} schedule`, ['Opponent', 'Site', 'Result', 'Quality', 'Points'],
     prepared.schedules[id].map(g => [name(g.opp) + (g.title ? ' (title game)' : ''), site(g.site), result(g), pct(g.quality), score(contribution(g, weights))]), [3]));
   return panel;
@@ -106,7 +114,7 @@ function teams() {
   ])) : el('p', 'These teams have no completed games against shared opponents.'));
 }
 
-function playoffs() {
+function renderBracket() {
   const official = get('field').value === 'official';
   const field = official ? data.seeds.map(findTeam).filter(Boolean)
     : data.rules === 'cfp-2026' ? select2026(data, playedOrder()) : [];
@@ -145,18 +153,23 @@ function playoffs() {
     target.append(rounds);
     if (resolved.k) target.append(el('p', `Simulated champion: ${name(resolved.k)}`, { role: 'status' }));
   }
-  const rows = data.rankings.map(([team, standing], index) => {
-    const id = findTeam(team);
-    const row = ranked(id);
-    return [index + 1, team, standing, data.seeds.includes(team) ? data.seeds.indexOf(team) + 1 : '—', row?.rank ?? '—'];
-  });
+}
+
+function playoffs() {
+  if (isPreview) renderBracket();
+  const rows = isPreview ? data.rankings.map(([team, standing], index) => [
+    index + 1, team, standing, data.seeds.indexOf(team) + 1 || '—', ranked(findTeam(team))?.rank ?? '—'
+  ]) : data.cfp.map(row => [row.officialRank ?? '—', row.team, row.record, row.officialSeed ?? '—', row.labRank]);
   get('cfp-compare').replaceChildren(rows.length ? table('Official CFP comparison',
     ['CFP rank', 'Team', 'W–L', 'CFP seed', 'Lab rank'], rows) : el('p', 'Official CFP rankings are unavailable for this season.'));
 }
 
 function methodology() {
   const sources = [el('h3', 'Sources'), el('p', data.source)];
-  for (const [url, label] of [[data.rankingsSource, 'CFP Selection Day rankings'], [data.rulesSource, 'CFP format and qualification']]) {
+  const links = [[data.scheduleSource, 'SportsDataverse schedule source'],
+    [data.scheduleLicense, 'CC BY 4.0 for the SportsDataverse contribution'],
+    [data.rankingsSource, 'CFP Selection Day rankings'], [data.rulesSource, 'CFP format and qualification']];
+  for (const [url, label] of links) {
     if (url) {
       const item = el('p');
       item.append(el('a', label, { href: url }));
@@ -170,9 +183,10 @@ function render() {
   if (data) ({ national, conference, teams, playoff: playoffs, method: methodology })[currentPage]();
 }
 function update() {
-  rankings = rank(data, prepared, weights);
+  rankings = rank(data, prepared, weights).map(({ id, games, sos, ...row }) => ({
+    ...row, id, team: name(id), conference: group(id), gamesPlayed: games, scheduleQuality: sos
+  }));
   clearPicks();
-  render();
 }
 
 function setupWeights() {
@@ -188,7 +202,10 @@ function setupWeights() {
     input.oninput = () => {
       weights[key] = +input.value;
       output.value = input.value;
-      if (data) update();
+      if (isPreview) {
+        update();
+        render();
+      }
     };
   }
   get('reset').onclick = () => {
@@ -210,26 +227,42 @@ async function load() {
   const current = manifest.find(entry => entry.id === get('season').value);
   const snapshot = await json(`./seasons/${current.id}.json`);
   if (get('season').value !== current.id) return;
+  isPreview = current.preview === true;
+  if (!isPreview && snapshot.format !== 'derived') throw new Error('The public season requires derived results.');
   data = snapshot;
-  prepared = prepare(data);
-  league = conferences(data, prepared);
-  const teams = [...prepared.fbs].sort((a, b) => name(a).localeCompare(name(b), 'en')).map(id => [id, name(id)]);
-  const groups = league.groups.map(g => [g, g]);
-  options(get('filter'), [['', 'All conferences'], ...groups]);
-  options(get('conference-filter'), groups);
-  options(get('team-a'), teams);
-  options(get('team-b'), [['', 'No comparison'], ...teams]);
-  get('field').value = data.seeds.length ? 'official' : 'lab';
-  get('snapshot').textContent = `${prepared.fbs.length} FBS teams · ${data.games.length} finals · Through ${data.through}`;
+  for (const control of document.querySelectorAll('[data-preview-only]')) control.hidden = !isPreview;
+  get('fixed-weights').hidden = isPreview;
   get('notice').textContent = current.notice || '';
-  update();
+  if (isPreview) {
+    prepared = prepare(data);
+    league = conferences(data, prepared);
+    const teams = [...prepared.fbs].sort((a, b) => name(a).localeCompare(name(b), 'en')).map(id => [id, name(id)]);
+    options(get('conference-filter'), league.groups.map(group => [group, group]));
+    options(get('team-a'), teams);
+    options(get('team-b'), [['', 'No comparison'], ...teams]);
+    get('field').value = data.seeds.length ? 'official' : 'lab';
+    if (!get('weights').childElementCount) setupWeights();
+    update();
+  } else {
+    prepared = undefined;
+    league = data.conference;
+    rankings = data.rankings;
+    const { results, opponents, margin } = data.weights;
+    get('fixed-weights').textContent = `Fixed weights · Results ${results} · Opponent and venue ${opponents} · Margin ${margin}`;
+  }
+  const groups = [...new Set(rankings.map(row => row.conference))].sort().map(group => [group, group]);
+  options(get('filter'), [['', 'All conferences'], ...groups]);
+  const finals = isPreview ? data.games.length : data.completedGames;
+  get('snapshot').textContent = `${rankings.length} FBS teams · ${finals} finals · Through ${data.through}`;
+  show('national');
 }
 
 function download() {
   if (!data) return;
-  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality', ...Object.keys(weights)];
-  const rows = rankings.map(r => [data.season, data.through, r.rank, name(r.id), group(r.id), r.record, r.games,
-    r.games ? r.score.toFixed(9) : '', r.games ? r.sos.toFixed(9) : '', ...Object.values(weights)]);
+  const activeWeights = isPreview ? weights : data.weights;
+  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality', ...Object.keys(activeWeights)];
+  const rows = rankings.map(r => [data.season, data.through, r.rank, r.team, r.conference, r.record, r.gamesPlayed,
+    r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '', ...Object.values(activeWeights)]);
   const csv = [fields, ...rows].map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   el('a', undefined, { href: url, download: `cfb-resume-${data.season}.csv` }).click();
@@ -237,7 +270,6 @@ function download() {
 }
 
 const failed = error => { get('notice').textContent = error.message; };
-setupWeights();
 for (const button of document.querySelectorAll('[data-page]')) button.onclick = () => show(button.dataset.page);
 for (const id of ['query', 'filter', 'team-a', 'team-b', 'conference-filter']) get(id).oninput = render;
 get('field').onchange = get('clear-picks').onclick = () => { clearPicks(); render(); };

@@ -1,29 +1,36 @@
 # College Football Résumé Lab
 
-A static college football dashboard with national résumé rankings, live weighting, conference comparisons, game-by-game team views, common opponents, ranking CSV export and a fixed-tree playoff simulator. The browser computes rankings entirely from the selected season's static snapshot.
+A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. The public 2026 Selection Day release uses fixed weights of 100 for results, 75 for opponent and venue adjustment, and 15 for margin. The local private preview adds live weights, game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
 
 ## Run and validate
 
-Requires Node.js 24 and Python 3.12. Run `npm test` and `npm run preview`, then open `http://127.0.0.1:3000/`. The tracked demo uses original fictional data.
+Requires Node.js 24 and Python 3.12. Run `npm test` and `npm run preview`, then open `http://127.0.0.1:3000/`. The tests use the original fictional fixture in `tests/fixtures/` by default. To view it, run `python scripts/preview.py --snapshot tests/fixtures/demo.json`.
 
-To validate a private export:
+To rebuild the public release from the privately stored [SportsDataverse source CSV](https://github.com/sportsdataverse/cfbfastR-data/blob/main/schedules/csv/cfb_schedules_2026.csv):
 
 ```sh
-python scripts/import.py /path/to/cfb_schedules_2026.txt config/2026.json private/2026.json
+python scripts/import.py private/cfb_schedules_2026.csv config/2026.json private/2026.json
 CFB_SNAPSHOT=private/2026.json npm test
+npm run build:release
+npm test
+```
+
+To exercise the game-level features locally:
+
+```sh
 python scripts/preview.py --snapshot private/2026.json
 ```
 
-The automated suite covers input validation, independent ranking arithmetic, loss credit, conference comparisons and playoff rules. With Playwright and Chromium installed, run `python tests/browser.py` against the private 2026 preview. Set `CFB_ENGINE=webkit` for Playwright WebKit with its host dependencies installed.
+The automated suite covers input validation, independent ranking arithmetic, loss credit, conference comparisons, playoff rules and the public asset boundary. With Playwright and Chromium installed, run `python tests/browser.py` against the private 2026 preview. Set `CFB_CHROMIUM` to your Chromium executable if it differs from `/usr/bin/chromium`, or use `CFB_ENGINE=webkit` for Playwright WebKit.
 
 ## Update an existing season or add another
 
-1. Obtain a game-results snapshot with public redistribution rights. Save the full source and license reference. A browser-downloadable snapshot should be treated as public even when it is fetched automatically inside the site.
+1. Obtain a game-results export under terms that permit the intended analysis. Keep the input and normalized game-level snapshot under `private/`, along with a record of the source and any applicable terms.
 2. Copy the appropriate season config under `config/`. Set the season, UTC cutoff, conferences, expected audit totals, official ranking records and seeds. Keep rankings and seeds empty until selection is final. Use the cutoff used by the selection committee for the Selection Day snapshot. Keep later postseason records out of that snapshot.
 3. Run the importer and tests privately. Compare all completed scores and team affiliations with an independent scoreboard, check any duplicate or changed records and reconcile the title-game winners and official seeds. For a source with different columns, map it to the importer's required schedule columns before importing.
-4. For an authorized export, build the public asset using `python scripts/import.py /path/to/schedule.txt config/2026.json public/seasons/2026.json --redistribution-source 'Source, license and attribution'`. Add the season ID and label to `public/seasons/index.json`. After confirming its license, use `git add -f public/seasons/2026.json` to track the generated asset. The CSV download exports derived ranking scores. The site automatically loads the selected season.
-5. Run the tests and inspect the season in desktop and mobile browsers. The format dispatcher currently supports the 2026 twelve-team rules. Add and test the applicable rules and bracket UI before offering a future season's playoff simulation. The CFP announced a 24-team format beginning in 2027–28.
-6. Authenticate Wrangler to the intended Cloudflare account. Run `npx wrangler deploy --dry-run` followed by `npx wrangler deploy` from this repository when the release is ready. The standalone `cfb-resume-lab` configuration uses only static assets and the `workers.dev` hostname. Open the returned URL in a signed-out browser and test the season load, ranking export and CFP simulator.
+4. Generate a summary for the public asset directory using the release builder. For a new season, extend the builder, the public asset allowlists, the manifest and the release tests. The CSV download exports the season-level team rankings and weight settings.
+5. Run the tests and inspect both previews in desktop and mobile browsers. The private simulator currently supports the 2026 twelve-team rules. Add and test the applicable rules and bracket UI before offering a future season's simulation.
+6. Verify the intended Cloudflare account and run `npx wrangler deploy --dry-run`. The standalone `cfb-resume-lab` configuration serves the allowlisted `public/` assets on `workers.dev`. After a separately authorized deployment, open the URL in a signed-out browser and check the rankings, CSV export, conference results and CFP comparison.
 
 ## Methodology
 

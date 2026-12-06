@@ -4,6 +4,7 @@
   "rules": "cfp-2026",
   "p4": ["ACC", "Big Ten", "Big 12", "SEC"],
   "g6": ["American Athletic", "Conference USA", "Mid-American", "Mountain West", "Pac-12", "Sun Belt"],
+  "scheduleSource": "https://github.com/sportsdataverse/cfbfastR-data/blob/main/schedules/csv/cfb_schedules_2026.csv",
   "rankingsSource": "https://collegefootballplayoff.com/news/2026/12/6/rankings",
   "rulesSource": "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format",
   "rankings": [

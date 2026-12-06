@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { bracket, conferences, contribution, defaults, prepare, rank, select2026 } from '../public/model.mjs';
 
-const file = process.env.CFB_SNAPSHOT || 'public/seasons/demo.json';
+const file = process.env.CFB_SNAPSHOT || 'tests/fixtures/demo.json';
 const data = JSON.parse(readFileSync(file));
 const prepared = prepare(data);
 const rankings = rank(data, prepared);

@@ -1,0 +1,1519 @@
+{
+  "format": "derived",
+  "season": 2026,
+  "through": "2026-12-06",
+  "completedGames": 901,
+  "weights": {
+    "results": 100,
+    "opponents": 75,
+    "margin": 15
+  },
+  "rankings": [
+    {
+      "rank": 1,
+      "team": "Utah",
+      "conference": "Big 12",
+      "record": "13–0",
+      "gamesPlayed": 13,
+      "score": 54.914835165,
+      "scheduleQuality": 0.508791209
+    },
+    {
+      "rank": 2,
+      "team": "Georgia",
+      "conference": "SEC",
+      "record": "12–1",
+      "gamesPlayed": 13,
+      "score": 47.604395604,
+      "scheduleQuality": 0.501282051
+    },
+    {
+      "rank": 3,
+      "team": "Notre Dame",
+      "conference": "FBS Independents",
+      "record": "11–1",
+      "gamesPlayed": 12,
+      "score": 46.956043956,
+      "scheduleQuality": 0.501556777
+    },
+    {
+      "rank": 4,
+      "team": "Wake Forest",
+      "conference": "ACC",
+      "record": "12–1",
+      "gamesPlayed": 13,
+      "score": 45.524725275,
+      "scheduleQuality": 0.474725275
+    },
+    {
+      "rank": 5,
+      "team": "Miami",
+      "conference": "ACC",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 42.717032967,
+      "scheduleQuality": 0.558241758
+    },
+    {
+      "rank": 6,
+      "team": "Texas Tech",
+      "conference": "Big 12",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 37.854395604,
+      "scheduleQuality": 0.497435897
+    },
+    {
+      "rank": 7,
+      "team": "New Mexico",
+      "conference": "Mountain West",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 37.651098901,
+      "scheduleQuality": 0.491208791
+    },
+    {
+      "rank": 8,
+      "team": "Indiana",
+      "conference": "Big Ten",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 37.038461538,
+      "scheduleQuality": 0.496886447
+    },
+    {
+      "rank": 9,
+      "team": "BYU",
+      "conference": "Big 12",
+      "record": "10–2",
+      "gamesPlayed": 12,
+      "score": 36.217261905,
+      "scheduleQuality": 0.503968254
+    },
+    {
+      "rank": 10,
+      "team": "Texas",
+      "conference": "SEC",
+      "record": "10–3",
+      "gamesPlayed": 13,
+      "score": 35.60989011,
+      "scheduleQuality": 0.594139194
+    },
+    {
+      "rank": 11,
+      "team": "UTSA",
+      "conference": "American Athletic",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 35.1318153,
+      "scheduleQuality": 0.488753874
+    },
+    {
+      "rank": 12,
+      "team": "Tennessee",
+      "conference": "SEC",
+      "record": "10–2",
+      "gamesPlayed": 12,
+      "score": 35.008184524,
+      "scheduleQuality": 0.470386905
+    },
+    {
+      "rank": 13,
+      "team": "Boise State",
+      "conference": "Pac-12",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 34.937658495,
+      "scheduleQuality": 0.453198084
+    },
+    {
+      "rank": 14,
+      "team": "Iowa",
+      "conference": "Big Ten",
+      "record": "10–2",
+      "gamesPlayed": 12,
+      "score": 34.163690476,
+      "scheduleQuality": 0.465873016
+    },
+    {
+      "rank": 15,
+      "team": "USC",
+      "conference": "Big Ten",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 31.705357143,
+      "scheduleQuality": 0.568849206
+    },
+    {
+      "rank": 16,
+      "team": "Liberty",
+      "conference": "Conference USA",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 31.497252747,
+      "scheduleQuality": 0.3996337
+    },
+    {
+      "rank": 17,
+      "team": "Toledo",
+      "conference": "Mid-American",
+      "record": "11–2",
+      "gamesPlayed": 13,
+      "score": 30.859467456,
+      "scheduleQuality": 0.419188504
+    },
+    {
+      "rank": 18,
+      "team": "UCLA",
+      "conference": "Big Ten",
+      "record": "10–3",
+      "gamesPlayed": 13,
+      "score": 29.472527473,
+      "scheduleQuality": 0.501465201
+    },
+    {
+      "rank": 19,
+      "team": "Alabama",
+      "conference": "SEC",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 28.657738095,
+      "scheduleQuality": 0.503571429
+    },
+    {
+      "rank": 20,
+      "team": "Houston",
+      "conference": "Big 12",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 28.633928571,
+      "scheduleQuality": 0.518650794
+    },
+    {
+      "rank": 21,
+      "team": "North Dakota State",
+      "conference": "Mountain West",
+      "record": "10–3",
+      "gamesPlayed": 13,
+      "score": 28.178571429,
+      "scheduleQuality": 0.463003663
+    },
+    {
+      "rank": 22,
+      "team": "Arizona",
+      "conference": "Big 12",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 25.681547619,
+      "scheduleQuality": 0.469047619
+    },
+    {
+      "rank": 23,
+      "team": "Jacksonville State",
+      "conference": "Conference USA",
+      "record": "10–3",
+      "gamesPlayed": 13,
+      "score": 25.651098901,
+      "scheduleQuality": 0.452014652
+    },
+    {
+      "rank": 24,
+      "team": "James Madison",
+      "conference": "Sun Belt",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 24.4375,
+      "scheduleQuality": 0.443253968
+    },
+    {
+      "rank": 25,
+      "team": "Air Force",
+      "conference": "Mountain West",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 23.330357143,
+      "scheduleQuality": 0.457936508
+    },
+    {
+      "rank": 26,
+      "team": "Georgia Southern",
+      "conference": "Sun Belt",
+      "record": "9–4",
+      "gamesPlayed": 13,
+      "score": 22.870879121,
+      "scheduleQuality": 0.50952381
+    },
+    {
+      "rank": 27,
+      "team": "Ohio State",
+      "conference": "Big Ten",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 22.475446429,
+      "scheduleQuality": 0.545386905
+    },
+    {
+      "rank": 28,
+      "team": "Oregon",
+      "conference": "Big Ten",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 22.359375,
+      "scheduleQuality": 0.552926587
+    },
+    {
+      "rank": 29,
+      "team": "Oklahoma",
+      "conference": "SEC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 21.068452381,
+      "scheduleQuality": 0.550198413
+    },
+    {
+      "rank": 30,
+      "team": "Florida",
+      "conference": "SEC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 20.476190476,
+      "scheduleQuality": 0.544642857
+    },
+    {
+      "rank": 31,
+      "team": "Louisiana",
+      "conference": "Sun Belt",
+      "record": "9–3",
+      "gamesPlayed": 12,
+      "score": 20.151785714,
+      "scheduleQuality": 0.399603175
+    },
+    {
+      "rank": 32,
+      "team": "Ole Miss",
+      "conference": "SEC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 19.186755952,
+      "scheduleQuality": 0.515625
+    },
+    {
+      "rank": 33,
+      "team": "Wisconsin",
+      "conference": "Big Ten",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 17.972470238,
+      "scheduleQuality": 0.485069444
+    },
+    {
+      "rank": 34,
+      "team": "Kentucky",
+      "conference": "SEC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 17.764880952,
+      "scheduleQuality": 0.516269841
+    },
+    {
+      "rank": 35,
+      "team": "Louisville",
+      "conference": "ACC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 17.75297619,
+      "scheduleQuality": 0.473809524
+    },
+    {
+      "rank": 36,
+      "team": "Auburn",
+      "conference": "SEC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 17.366071429,
+      "scheduleQuality": 0.503174603
+    },
+    {
+      "rank": 37,
+      "team": "UNLV",
+      "conference": "Mountain West",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 17.023809524,
+      "scheduleQuality": 0.488888889
+    },
+    {
+      "rank": 38,
+      "team": "Washington",
+      "conference": "Big Ten",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 16.87202381,
+      "scheduleQuality": 0.494047619
+    },
+    {
+      "rank": 39,
+      "team": "Louisiana Tech",
+      "conference": "Sun Belt",
+      "record": "9–4",
+      "gamesPlayed": 13,
+      "score": 16.834530854,
+      "scheduleQuality": 0.439222316
+    },
+    {
+      "rank": 40,
+      "team": "Oklahoma State",
+      "conference": "Big 12",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 16.342261905,
+      "scheduleQuality": 0.468253968
+    },
+    {
+      "rank": 41,
+      "team": "Buffalo",
+      "conference": "Mid-American",
+      "record": "9–4",
+      "gamesPlayed": 13,
+      "score": 16.047337278,
+      "scheduleQuality": 0.438067061
+    },
+    {
+      "rank": 42,
+      "team": "Memphis",
+      "conference": "American Athletic",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 15.474587912,
+      "scheduleQuality": 0.449145299
+    },
+    {
+      "rank": 43,
+      "team": "Florida Atlantic",
+      "conference": "American Athletic",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 15.236492674,
+      "scheduleQuality": 0.458272283
+    },
+    {
+      "rank": 44,
+      "team": "Western Michigan",
+      "conference": "Mid-American",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 14.020833333,
+      "scheduleQuality": 0.437301587
+    },
+    {
+      "rank": 45,
+      "team": "North Texas",
+      "conference": "American Athletic",
+      "record": "8–5",
+      "gamesPlayed": 13,
+      "score": 13.533601014,
+      "scheduleQuality": 0.499971823
+    },
+    {
+      "rank": 46,
+      "team": "Clemson",
+      "conference": "ACC",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 13.270833333,
+      "scheduleQuality": 0.452380952
+    },
+    {
+      "rank": 47,
+      "team": "LSU",
+      "conference": "SEC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 12.984375,
+      "scheduleQuality": 0.531894841
+    },
+    {
+      "rank": 48,
+      "team": "Miami (OH)",
+      "conference": "Mid-American",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 12.85782967,
+      "scheduleQuality": 0.427747253
+    },
+    {
+      "rank": 49,
+      "team": "Ohio",
+      "conference": "Mid-American",
+      "record": "8–4",
+      "gamesPlayed": 12,
+      "score": 11.99702381,
+      "scheduleQuality": 0.422222222
+    },
+    {
+      "rank": 50,
+      "team": "Duke",
+      "conference": "ACC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 9.318452381,
+      "scheduleQuality": 0.490079365
+    },
+    {
+      "rank": 51,
+      "team": "Nebraska",
+      "conference": "Big Ten",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 8.985119048,
+      "scheduleQuality": 0.485714286
+    },
+    {
+      "rank": 52,
+      "team": "Texas State",
+      "conference": "Pac-12",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 8.753605769,
+      "scheduleQuality": 0.487786172
+    },
+    {
+      "rank": 53,
+      "team": "Missouri",
+      "conference": "SEC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 8.341517857,
+      "scheduleQuality": 0.485863095
+    },
+    {
+      "rank": 54,
+      "team": "Stanford",
+      "conference": "ACC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 7.830357143,
+      "scheduleQuality": 0.503968254
+    },
+    {
+      "rank": 55,
+      "team": "Northwestern",
+      "conference": "Big Ten",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 7.735119048,
+      "scheduleQuality": 0.470634921
+    },
+    {
+      "rank": 56,
+      "team": "Penn State",
+      "conference": "Big Ten",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 7.583333333,
+      "scheduleQuality": 0.475396825
+    },
+    {
+      "rank": 57,
+      "team": "SMU",
+      "conference": "ACC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 7.37797619,
+      "scheduleQuality": 0.480952381
+    },
+    {
+      "rank": 58,
+      "team": "Oregon State",
+      "conference": "Pac-12",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 6.491071429,
+      "scheduleQuality": 0.449206349
+    },
+    {
+      "rank": 59,
+      "team": "South Alabama",
+      "conference": "Sun Belt",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 6.193452381,
+      "scheduleQuality": 0.46031746
+    },
+    {
+      "rank": 60,
+      "team": "South Florida",
+      "conference": "American Athletic",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 4.910027473,
+      "scheduleQuality": 0.444474969
+    },
+    {
+      "rank": 61,
+      "team": "Virginia",
+      "conference": "ACC",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 4.830357143,
+      "scheduleQuality": 0.444047619
+    },
+    {
+      "rank": 62,
+      "team": "Tulsa",
+      "conference": "American Athletic",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 3.892628205,
+      "scheduleQuality": 0.407417582
+    },
+    {
+      "rank": 63,
+      "team": "UConn",
+      "conference": "FBS Independents",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 3.566163004,
+      "scheduleQuality": 0.421794872
+    },
+    {
+      "rank": 64,
+      "team": "Wyoming",
+      "conference": "Mountain West",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 3.514880952,
+      "scheduleQuality": 0.431746032
+    },
+    {
+      "rank": 65,
+      "team": "Army",
+      "conference": "American Athletic",
+      "record": "6–5",
+      "gamesPlayed": 11,
+      "score": 3.068181818,
+      "scheduleQuality": 0.469264069
+    },
+    {
+      "rank": 66,
+      "team": "Marshall",
+      "conference": "Sun Belt",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 2.175595238,
+      "scheduleQuality": 0.43015873
+    },
+    {
+      "rank": 67,
+      "team": "Middle Tennessee",
+      "conference": "Conference USA",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 1.87797619,
+      "scheduleQuality": 0.410714286
+    },
+    {
+      "rank": 68,
+      "team": "North Carolina",
+      "conference": "ACC",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 1.413690476,
+      "scheduleQuality": 0.511111111
+    },
+    {
+      "rank": 69,
+      "team": "East Carolina",
+      "conference": "American Athletic",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 1.404075092,
+      "scheduleQuality": 0.410347985
+    },
+    {
+      "rank": 70,
+      "team": "Baylor",
+      "conference": "Big 12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 1.294642857,
+      "scheduleQuality": 0.5
+    },
+    {
+      "rank": 71,
+      "team": "Cincinnati",
+      "conference": "Big 12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 1.12797619,
+      "scheduleQuality": 0.534126984
+    },
+    {
+      "rank": 72,
+      "team": "Michigan",
+      "conference": "Big Ten",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 0.717261905,
+      "scheduleQuality": 0.539087302
+    },
+    {
+      "rank": 73,
+      "team": "App State",
+      "conference": "Sun Belt",
+      "record": "7–5",
+      "gamesPlayed": 12,
+      "score": 0.6875,
+      "scheduleQuality": 0.403571429
+    },
+    {
+      "rank": 74,
+      "team": "Iowa State",
+      "conference": "Big 12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 0.50297619,
+      "scheduleQuality": 0.515079365
+    },
+    {
+      "rank": 75,
+      "team": "South Carolina",
+      "conference": "SEC",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": 0.145833333,
+      "scheduleQuality": 0.505555556
+    },
+    {
+      "rank": 76,
+      "team": "Illinois",
+      "conference": "Big Ten",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -2.164434524,
+      "scheduleQuality": 0.482291667
+    },
+    {
+      "rank": 77,
+      "team": "Minnesota",
+      "conference": "Big Ten",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -2.462053571,
+      "scheduleQuality": 0.495386905
+    },
+    {
+      "rank": 78,
+      "team": "Central Michigan",
+      "conference": "Mid-American",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -2.991071429,
+      "scheduleQuality": 0.463888889
+    },
+    {
+      "rank": 79,
+      "team": "Arizona State",
+      "conference": "Big 12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -3.735119048,
+      "scheduleQuality": 0.459920635
+    },
+    {
+      "rank": 80,
+      "team": "Tulane",
+      "conference": "American Athletic",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -3.960622711,
+      "scheduleQuality": 0.46504884
+    },
+    {
+      "rank": 81,
+      "team": "Fresno State",
+      "conference": "Pac-12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -3.983516484,
+      "scheduleQuality": 0.433791209
+    },
+    {
+      "rank": 82,
+      "team": "UCF",
+      "conference": "Big 12",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -4.348214286,
+      "scheduleQuality": 0.454761905
+    },
+    {
+      "rank": 83,
+      "team": "UAB",
+      "conference": "American Athletic",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -4.433836996,
+      "scheduleQuality": 0.444017094
+    },
+    {
+      "rank": 84,
+      "team": "Kennesaw State",
+      "conference": "Conference USA",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -4.550595238,
+      "scheduleQuality": 0.43452381
+    },
+    {
+      "rank": 85,
+      "team": "San Diego State",
+      "conference": "Pac-12",
+      "record": "6–7",
+      "gamesPlayed": 13,
+      "score": -4.615437447,
+      "scheduleQuality": 0.501208087
+    },
+    {
+      "rank": 86,
+      "team": "Navy",
+      "conference": "American Athletic",
+      "record": "5–6",
+      "gamesPlayed": 11,
+      "score": -4.63961039,
+      "scheduleQuality": 0.502164502
+    },
+    {
+      "rank": 87,
+      "team": "Pittsburgh",
+      "conference": "ACC",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -5.598214286,
+      "scheduleQuality": 0.432539683
+    },
+    {
+      "rank": 88,
+      "team": "Delaware",
+      "conference": "Conference USA",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -5.62202381,
+      "scheduleQuality": 0.416666667
+    },
+    {
+      "rank": 89,
+      "team": "Virginia Tech",
+      "conference": "ACC",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -5.979166667,
+      "scheduleQuality": 0.420634921
+    },
+    {
+      "rank": 90,
+      "team": "TCU",
+      "conference": "Big 12",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -9.87202381,
+      "scheduleQuality": 0.492857143
+    },
+    {
+      "rank": 91,
+      "team": "West Virginia",
+      "conference": "Big 12",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -9.931547619,
+      "scheduleQuality": 0.510714286
+    },
+    {
+      "rank": 92,
+      "team": "Colorado",
+      "conference": "Big 12",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -9.967261905,
+      "scheduleQuality": 0.492857143
+    },
+    {
+      "rank": 93,
+      "team": "Massachusetts",
+      "conference": "Mid-American",
+      "record": "6–6",
+      "gamesPlayed": 12,
+      "score": -10.619047619,
+      "scheduleQuality": 0.351587302
+    },
+    {
+      "rank": 94,
+      "team": "Florida State",
+      "conference": "ACC",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -10.657738095,
+      "scheduleQuality": 0.486111111
+    },
+    {
+      "rank": 95,
+      "team": "Utah State",
+      "conference": "Pac-12",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -11.242445055,
+      "scheduleQuality": 0.475854701
+    },
+    {
+      "rank": 96,
+      "team": "Syracuse",
+      "conference": "ACC",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -11.336309524,
+      "scheduleQuality": 0.473809524
+    },
+    {
+      "rank": 97,
+      "team": "Mississippi State",
+      "conference": "SEC",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -11.390625,
+      "scheduleQuality": 0.484672619
+    },
+    {
+      "rank": 98,
+      "team": "Florida International",
+      "conference": "Conference USA",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -12.229166667,
+      "scheduleQuality": 0.446428571
+    },
+    {
+      "rank": 99,
+      "team": "Nevada",
+      "conference": "Mountain West",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -12.247767857,
+      "scheduleQuality": 0.453720238
+    },
+    {
+      "rank": 100,
+      "team": "NC State",
+      "conference": "ACC",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -12.949404762,
+      "scheduleQuality": 0.455952381
+    },
+    {
+      "rank": 101,
+      "team": "Georgia State",
+      "conference": "Sun Belt",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -13.092261905,
+      "scheduleQuality": 0.427380952
+    },
+    {
+      "rank": 102,
+      "team": "Boston College",
+      "conference": "ACC",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -13.925595238,
+      "scheduleQuality": 0.445634921
+    },
+    {
+      "rank": 103,
+      "team": "Michigan State",
+      "conference": "Big Ten",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -15.024553571,
+      "scheduleQuality": 0.556498016
+    },
+    {
+      "rank": 104,
+      "team": "Arkansas State",
+      "conference": "Sun Belt",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -15.800595238,
+      "scheduleQuality": 0.40952381
+    },
+    {
+      "rank": 105,
+      "team": "San José State",
+      "conference": "Mountain West",
+      "record": "5–8",
+      "gamesPlayed": 13,
+      "score": -15.892857143,
+      "scheduleQuality": 0.460805861
+    },
+    {
+      "rank": 106,
+      "team": "Arkansas",
+      "conference": "SEC",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -16.33110119,
+      "scheduleQuality": 0.537847222
+    },
+    {
+      "rank": 107,
+      "team": "Eastern Michigan",
+      "conference": "Mid-American",
+      "record": "5–7",
+      "gamesPlayed": 12,
+      "score": -16.469551282,
+      "scheduleQuality": 0.401556777
+    },
+    {
+      "rank": 108,
+      "team": "Vanderbilt",
+      "conference": "SEC",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -18.485119048,
+      "scheduleQuality": 0.51547619
+    },
+    {
+      "rank": 109,
+      "team": "Kansas",
+      "conference": "Big 12",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -18.49702381,
+      "scheduleQuality": 0.479365079
+    },
+    {
+      "rank": 110,
+      "team": "Texas A&M",
+      "conference": "SEC",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -18.593005952,
+      "scheduleQuality": 0.496577381
+    },
+    {
+      "rank": 111,
+      "team": "California",
+      "conference": "ACC",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -19.843005952,
+      "scheduleQuality": 0.503720238
+    },
+    {
+      "rank": 112,
+      "team": "Coastal Carolina",
+      "conference": "Sun Belt",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -20.145833333,
+      "scheduleQuality": 0.470634921
+    },
+    {
+      "rank": 113,
+      "team": "Western Kentucky",
+      "conference": "Conference USA",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -20.348214286,
+      "scheduleQuality": 0.466666667
+    },
+    {
+      "rank": 114,
+      "team": "Maryland",
+      "conference": "Big Ten",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -20.884672619,
+      "scheduleQuality": 0.471577381
+    },
+    {
+      "rank": 115,
+      "team": "Southern Miss",
+      "conference": "Sun Belt",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -22.913690476,
+      "scheduleQuality": 0.442460317
+    },
+    {
+      "rank": 116,
+      "team": "Purdue",
+      "conference": "Big Ten",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -23.146577381,
+      "scheduleQuality": 0.566418651
+    },
+    {
+      "rank": 117,
+      "team": "Kansas State",
+      "conference": "Big 12",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -23.663690476,
+      "scheduleQuality": 0.427777778
+    },
+    {
+      "rank": 118,
+      "team": "Troy",
+      "conference": "Sun Belt",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -24.074404762,
+      "scheduleQuality": 0.429761905
+    },
+    {
+      "rank": 119,
+      "team": "Hawai'i",
+      "conference": "Mountain West",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -24.226190476,
+      "scheduleQuality": 0.420634921
+    },
+    {
+      "rank": 120,
+      "team": "Missouri State",
+      "conference": "Conference USA",
+      "record": "4–8",
+      "gamesPlayed": 12,
+      "score": -25.889880952,
+      "scheduleQuality": 0.398809524
+    },
+    {
+      "rank": 121,
+      "team": "Georgia Tech",
+      "conference": "ACC",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -27.145833333,
+      "scheduleQuality": 0.522619048
+    },
+    {
+      "rank": 122,
+      "team": "Colorado State",
+      "conference": "Pac-12",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -28.24702381,
+      "scheduleQuality": 0.51031746
+    },
+    {
+      "rank": 123,
+      "team": "Ball State",
+      "conference": "Mid-American",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -30.503891941,
+      "scheduleQuality": 0.450702076
+    },
+    {
+      "rank": 124,
+      "team": "Old Dominion",
+      "conference": "Sun Belt",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -31.157738095,
+      "scheduleQuality": 0.453571429
+    },
+    {
+      "rank": 125,
+      "team": "Rutgers",
+      "conference": "Big Ten",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -31.230082418,
+      "scheduleQuality": 0.464194139
+    },
+    {
+      "rank": 126,
+      "team": "Washington State",
+      "conference": "Pac-12",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -31.366071429,
+      "scheduleQuality": 0.447619048
+    },
+    {
+      "rank": 127,
+      "team": "Bowling Green",
+      "conference": "Mid-American",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -32.355082418,
+      "scheduleQuality": 0.428876679
+    },
+    {
+      "rank": 128,
+      "team": "Temple",
+      "conference": "American Athletic",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -32.690705128,
+      "scheduleQuality": 0.428449328
+    },
+    {
+      "rank": 129,
+      "team": "New Mexico State",
+      "conference": "Conference USA",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -33.836309524,
+      "scheduleQuality": 0.416269841
+    },
+    {
+      "rank": 130,
+      "team": "Kent State",
+      "conference": "Mid-American",
+      "record": "3–9",
+      "gamesPlayed": 12,
+      "score": -35.318452381,
+      "scheduleQuality": 0.385714286
+    },
+    {
+      "rank": 131,
+      "team": "Rice",
+      "conference": "American Athletic",
+      "record": "2–10",
+      "gamesPlayed": 12,
+      "score": -36.308836996,
+      "scheduleQuality": 0.499175824
+    },
+    {
+      "rank": 132,
+      "team": "Akron",
+      "conference": "Mid-American",
+      "record": "2–10",
+      "gamesPlayed": 12,
+      "score": -39.344551282,
+      "scheduleQuality": 0.472985348
+    },
+    {
+      "rank": 133,
+      "team": "UL Monroe",
+      "conference": "Sun Belt",
+      "record": "2–10",
+      "gamesPlayed": 12,
+      "score": -41.574404762,
+      "scheduleQuality": 0.439285714
+    },
+    {
+      "rank": 134,
+      "team": "Sacramento State",
+      "conference": "Mid-American",
+      "record": "2–10",
+      "gamesPlayed": 12,
+      "score": -44.111034799,
+      "scheduleQuality": 0.402289377
+    },
+    {
+      "rank": 135,
+      "team": "Charlotte",
+      "conference": "American Athletic",
+      "record": "1–11",
+      "gamesPlayed": 12,
+      "score": -48.575320513,
+      "scheduleQuality": 0.457051282
+    },
+    {
+      "rank": 136,
+      "team": "Northern Illinois",
+      "conference": "Mountain West",
+      "record": "1–11",
+      "gamesPlayed": 12,
+      "score": -49.12797619,
+      "scheduleQuality": 0.45515873
+    },
+    {
+      "rank": 137,
+      "team": "UTEP",
+      "conference": "Mountain West",
+      "record": "1–11",
+      "gamesPlayed": 12,
+      "score": -49.729166667,
+      "scheduleQuality": 0.453968254
+    },
+    {
+      "rank": 138,
+      "team": "Sam Houston",
+      "conference": "Conference USA",
+      "record": "1–11",
+      "gamesPlayed": 12,
+      "score": -51.008928571,
+      "scheduleQuality": 0.424206349
+    }
+  ],
+  "conference": {
+    "strength": [
+      {
+        "group": "SEC",
+        "count": 34,
+        "record": "31–3",
+        "rating": 0.275797101
+      },
+      {
+        "group": "Big Ten",
+        "count": 42,
+        "record": "31–11",
+        "rating": 0.153257869
+      },
+      {
+        "group": "Big 12",
+        "count": 32,
+        "record": "24–8",
+        "rating": 0.146601732
+      },
+      {
+        "group": "FBS Independents",
+        "count": 23,
+        "record": "17–6",
+        "rating": 0.137149137
+      },
+      {
+        "group": "ACC",
+        "count": 39,
+        "record": "20–19",
+        "rating": 0.031463585
+      },
+      {
+        "group": "Pac-12",
+        "count": 25,
+        "record": "9–16",
+        "rating": -0.041885457
+      },
+      {
+        "group": "American Athletic",
+        "count": 41,
+        "record": "16–25",
+        "rating": -0.062517969
+      },
+      {
+        "group": "Mountain West",
+        "count": 31,
+        "record": "13–18",
+        "rating": -0.070700443
+      },
+      {
+        "group": "Sun Belt",
+        "count": 42,
+        "record": "14–28",
+        "rating": -0.127647538
+      },
+      {
+        "group": "Conference USA",
+        "count": 30,
+        "record": "6–24",
+        "rating": -0.198276644
+      },
+      {
+        "group": "Mid-American",
+        "count": 37,
+        "record": "7–30",
+        "rating": -0.209795918
+      }
+    ],
+    "powerFour": {
+      "count": 89,
+      "record": "77–12"
+    },
+    "crossConferenceGames": 188
+  },
+  "cfp": [
+    {
+      "team": "Georgia",
+      "officialRank": 1,
+      "record": "12–1",
+      "officialSeed": 1,
+      "labRank": 2
+    },
+    {
+      "team": "Utah",
+      "officialRank": 2,
+      "record": "13–0",
+      "officialSeed": 2,
+      "labRank": 1
+    },
+    {
+      "team": "Notre Dame",
+      "officialRank": 3,
+      "record": "11–1",
+      "officialSeed": 3,
+      "labRank": 3
+    },
+    {
+      "team": "Wake Forest",
+      "officialRank": 4,
+      "record": "12–1",
+      "officialSeed": 4,
+      "labRank": 4
+    },
+    {
+      "team": "Texas",
+      "officialRank": 5,
+      "record": "10–3",
+      "officialSeed": 5,
+      "labRank": 10
+    },
+    {
+      "team": "Tennessee",
+      "officialRank": 6,
+      "record": "10–2",
+      "officialSeed": 6,
+      "labRank": 12
+    },
+    {
+      "team": "Miami",
+      "officialRank": 7,
+      "record": "11–2",
+      "officialSeed": 7,
+      "labRank": 5
+    },
+    {
+      "team": "BYU",
+      "officialRank": 8,
+      "record": "10–2",
+      "officialSeed": 8,
+      "labRank": 9
+    },
+    {
+      "team": "Indiana",
+      "officialRank": 9,
+      "record": "11–2",
+      "officialSeed": 9,
+      "labRank": 8
+    },
+    {
+      "team": "Texas Tech",
+      "officialRank": 10,
+      "record": "11–2",
+      "officialSeed": 10,
+      "labRank": 6
+    },
+    {
+      "team": "Iowa",
+      "officialRank": 11,
+      "record": "10–2",
+      "officialSeed": 11,
+      "labRank": 14
+    },
+    {
+      "team": "USC",
+      "officialRank": 12,
+      "record": "9–3",
+      "officialSeed": null,
+      "labRank": 15
+    },
+    {
+      "team": "Alabama",
+      "officialRank": 13,
+      "record": "9–3",
+      "officialSeed": null,
+      "labRank": 19
+    },
+    {
+      "team": "Oklahoma",
+      "officialRank": 14,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 29
+    },
+    {
+      "team": "UCLA",
+      "officialRank": 15,
+      "record": "10–3",
+      "officialSeed": null,
+      "labRank": 18
+    },
+    {
+      "team": "Arizona",
+      "officialRank": 16,
+      "record": "9–3",
+      "officialSeed": null,
+      "labRank": 22
+    },
+    {
+      "team": "Oregon",
+      "officialRank": 17,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 28
+    },
+    {
+      "team": "Houston",
+      "officialRank": 18,
+      "record": "9–3",
+      "officialSeed": null,
+      "labRank": 20
+    },
+    {
+      "team": "Florida",
+      "officialRank": 19,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 30
+    },
+    {
+      "team": "Ohio State",
+      "officialRank": 20,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 27
+    },
+    {
+      "team": "Ole Miss",
+      "officialRank": 21,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 32
+    },
+    {
+      "team": "Washington",
+      "officialRank": 22,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 38
+    },
+    {
+      "team": "Auburn",
+      "officialRank": 23,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 36
+    },
+    {
+      "team": "Kentucky",
+      "officialRank": 24,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 34
+    },
+    {
+      "team": "Wisconsin",
+      "officialRank": 25,
+      "record": "8–4",
+      "officialSeed": null,
+      "labRank": 33
+    },
+    {
+      "team": "Boise State",
+      "officialRank": null,
+      "record": "11–2",
+      "officialSeed": 12,
+      "labRank": 13
+    }
+  ],
+  "source": "SportsDataverse supplied the schedule data. Résumé Lab computed the rankings and conference aggregates.",
+  "scheduleSource": "https://github.com/sportsdataverse/cfbfastR-data/blob/main/schedules/csv/cfb_schedules_2026.csv",
+  "scheduleLicense": "https://creativecommons.org/licenses/by/4.0/",
+  "rankingsSource": "https://collegefootballplayoff.com/news/2026/12/6/rankings",
+  "rulesSource": "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format"
+}

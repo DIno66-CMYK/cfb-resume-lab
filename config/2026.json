@@ -1,0 +1,18 @@
+{
+  "season": 2026,
+  "through": "2026-12-06",
+  "rules": "cfp-2026",
+  "p4": ["ACC", "Big Ten", "Big 12", "SEC"],
+  "g6": ["American Athletic", "Conference USA", "Mid-American", "Mountain West", "Pac-12", "Sun Belt"],
+  "rankingsSource": "https://collegefootballplayoff.com/news/2026/12/6/rankings",
+  "rulesSource": "https://collegefootballplayoff.com/sports/2024/5/29/12-team-format",
+  "rankings": [
+    ["Georgia","12-1"],["Utah","13-0"],["Notre Dame","11-1"],["Wake Forest","12-1"],["Texas","10-3"],
+    ["Tennessee","10-2"],["Miami","11-2"],["BYU","10-2"],["Indiana","11-2"],["Texas Tech","11-2"],
+    ["Iowa","10-2"],["USC","9-3"],["Alabama","9-3"],["Oklahoma","8-4"],["UCLA","10-3"],
+    ["Arizona","9-3"],["Oregon","8-4"],["Houston","9-3"],["Florida","8-4"],["Ohio State","8-4"],
+    ["Ole Miss","8-4"],["Washington","8-4"],["Auburn","8-4"],["Kentucky","8-4"],["Wisconsin","8-4"]
+  ],
+  "seeds": ["Georgia","Utah","Notre Dame","Wake Forest","Texas","Tennessee","Miami","BYU","Indiana","Texas Tech","Iowa","Boise State"],
+  "expected": {"games":902,"finals":901,"fbs":138,"championships":10,"fcsGames":127}
+}

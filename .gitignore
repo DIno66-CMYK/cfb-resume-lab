@@ -1,0 +1,8 @@
+/private/
+cfb_schedules_2026.txt
+/public/seasons/*.json
+!/public/seasons/index.json
+!/public/seasons/demo.json
+/node_modules/
+/.wrangler/
+__pycache__/

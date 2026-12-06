@@ -1,0 +1,9 @@
+{
+  "name": "cfb-resume-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "sh scripts/test.sh",
+    "preview": "python scripts/preview.py"
+  }
+}

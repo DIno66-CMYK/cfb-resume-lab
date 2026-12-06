@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore and compare college football résumés using this season's results.">
+  <title>College Football Résumé Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell">
+      <span class="brand">COLLEGE FOOTBALL</span>
+      <h1>Résumé Lab</h1>
+      <p>Rank teams by what they accomplished on the field this season.</p>
+      <div class="season-line"><label for="season">Season</label><select id="season"></select><span id="snapshot"></span></div>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" role="status"></p>
+    <nav aria-label="Dashboard">
+      <button data-page="national" aria-pressed="true">Rankings</button>
+      <button data-page="conference" aria-pressed="false">Conferences</button>
+      <button data-page="teams" aria-pressed="false">Team résumés</button>
+      <button data-page="playoff" aria-pressed="false">CFP</button>
+      <button data-page="method" aria-pressed="false">Methodology</button>
+    </nav>
+    <section id="national" aria-labelledby="national-title">
+      <h2 id="national-title">National rankings</h2>
+      <details class="panel" open>
+        <summary>Ranking weights</summary>
+        <div id="weights" class="grid"></div>
+        <button type="button" id="reset">Reset weights</button>
+      </details>
+      <div class="toolbar">
+        <label>Find a team <input id="query" type="search" placeholder="Team name"></label>
+        <label>Conference <select id="filter"></select></label>
+        <button id="download" type="button">Download rankings CSV</button>
+      </div>
+      <div id="national-table"></div>
+    </section>
+    <section id="conference" aria-labelledby="conference-title" hidden>
+      <h2 id="conference-title">Conference strength</h2>
+      <p>Cross-conference FBS results adjusted for opponent quality, venue and sample size.</p>
+      <div id="conference-data"></div>
+      <h3>Head-to-head records</h3>
+      <div class="toolbar"><label>Conference <select id="conference-filter"></select></label></div>
+      <div id="conference-matrix"></div>
+    </section>
+    <section id="teams" aria-labelledby="teams-title" hidden>
+      <h2 id="teams-title">Team résumés</h2>
+      <div class="toolbar">
+        <label>Team <select id="team-a"></select></label>
+        <label>Compare with <select id="team-b"></select></label>
+      </div>
+      <div id="team-data"></div>
+    </section>
+    <section id="playoff" aria-labelledby="playoff-title" hidden>
+      <h2 id="playoff-title">College Football Playoff</h2>
+      <div class="toolbar">
+        <label>Playoff field <select id="field"><option value="official">Official CFP</option><option value="lab">Résumé Lab</option></select></label>
+        <button id="clear-picks" type="button">Reset picks</button>
+      </div>
+      <div id="bracket-data"></div>
+      <h3>Official CFP vs. Résumé Lab</h3>
+      <div id="cfp-compare"></div>
+    </section>
+    <section id="method" aria-labelledby="method-title" hidden>
+      <h2 id="method-title">Methodology and sources</h2>
+      <div class="panel">
+        <h3>Team scores</h3>
+        <p>Each team’s score is the mean of its completed-game scores. A win starts at +0.5 and a loss at −0.5, multiplied by the results weight. Opponent quality is the opponent’s FBS win rate against other teams, with two wins and two losses added for small-sample stability. Non-FBS opponents use a fixed 0.10 quality.</p>
+        <p>Expected win credit is 1 minus opponent quality, adjusted by +0.06 at home or −0.06 away and bounded between 0.05 and 0.95. The opponent adjustment is 0.5 minus that expectation. Its effective weight is capped at the results weight. The margin component uses signed point differential capped at 21 and divided by 42.</p>
+        <p>A hard loss may cost less than an easy loss. Every loss contributes zero or less at all supported settings. Strength of schedule is displayed as mean opponent quality. Conference standings, playoff rankings and preseason ratings never enter team scores.</p>
+        <h3>Conference strength</h3>
+        <p>For every FBS game between different affiliations, subtract the expected win credit from 1 for a win or 0 for a loss. Divide the conference’s sum by its number of games plus 12. Power Four membership is used for descriptive splits and applicable CFP rules.</p>
+        <h3>Playoff</h3>
+        <p>The 2026 model places the four designated conference champions and the top Group of Six team in the field. It reserves a bid for Notre Dame if ranked in the top 12. Remaining bids and seed order follow the chosen ranking. Select winners to advance them through the fixed bracket.</p>
+        <div id="sources"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -36,6 +36,11 @@
           <h3>Scoring assumptions</h3>
           <div id="assumptions" class="grid"></div>
         </div>
+        <details id="advanced-settings" hidden>
+          <summary>Advanced</summary>
+          <div id="advanced" class="grid"></div>
+          <p>More prior games pull opponent records toward .500. The win/loss balance uses 0 for losses only, 50 for both, and 100 for wins only. Opponents’ schedules adds credit for facing tougher opponents.</p>
+        </details>
         <button type="button" id="reset">Reset weights and assumptions</button>
       </details>
       <div class="toolbar">
@@ -79,9 +84,10 @@
       <h2 id="method-title">Methodology and sources</h2>
       <div class="panel">
         <h3>Team scores</h3>
-        <p>Each team’s score is the mean of its completed-game scores. A win starts at +0.5 and a loss at −0.5, multiplied by the results weight. Opponent quality is the opponent’s FBS win rate against other teams, with two wins and two losses added for small-sample stability. Non-FBS opponents use a fixed 0.10 quality.</p>
+        <p>Each team’s score is the mean of its completed-game scores. A win starts at +0.5 and a loss at −0.5, multiplied by the results weight. Opponent quality starts with the opponent’s FBS win rate against other teams. Smoothing adds equal numbers of prior wins and losses, with four prior games by default. Non-FBS opponents use a fixed 0.10 quality.</p>
         <p>Expected win credit is 1 minus opponent quality, plus the home-field adjustment at home or minus it away. Neutral sites have zero adjustment. The expectation is bounded between 0.05 and 0.95. The opponent adjustment is 0.5 minus that expectation. Its effective weight is capped at the results weight.</p>
         <p>The margin component caps the signed point differential and divides it by twice the cap. The defaults are a 21-point margin cap and a 6-percentage-point home-field adjustment. The public rankings, CFP Lab ranks and rankings CSV use the selected settings and team-level season averages.</p>
+        <p>Opponents’ schedules adjusts each FBS opponent’s quality using the average smoothed win rate on its FBS schedule relative to .500. Games involving the two teams in the original matchup are excluded from those second-layer win rates. For teams with fewer than three wins or three losses, the public win/loss balance uses their overall average opponent adjustment for both groups.</p>
         <p>A hard loss may cost less than an easy loss. Every loss contributes zero or less at all supported settings. Strength of schedule is displayed as mean opponent quality. Conference standings, playoff rankings and preseason ratings never enter team scores.</p>
         <h3>Conference strength</h3>
         <p>For every FBS game between different affiliations, subtract the expected win credit from 1 for a win or 0 for a loss. Divide the conference’s sum by its number of games plus 12. Power Four membership is used for descriptive splits and applicable CFP rules.</p>

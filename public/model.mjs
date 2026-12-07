@@ -1,24 +1,35 @@
 export const defaults = { results: 100, opponents: 75, margin: 15 };
 export const assumptionDefaults = { marginCap: 21, homeField: 6 };
 export const assumptionOptions = { marginCap: [7, 14, 21, 28, 35], homeField: [0, 2, 4, 6, 8, 10, 12] };
+export const advancedDefaults = { priorGames: 4, winBalance: 50, opponentSchedule: 0 };
+export const advancedOptions = { priorGames: [2, 4, 6, 8, 10, 12], opponentSchedule: [0, 25, 50, 75, 100] };
 export const record = rows => [rows.filter(g => g.win).length, rows.filter(g => !g.win).length].join('–');
 const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
 const expectedWin = (game, homeField) => Math.max(0.05, Math.min(0.95, 1 - game.quality + homeField / 100 * game.site));
 const cappedMargin = (game, cap) => Math.max(-cap, Math.min(cap, game.pf - game.pa)) / (2 * cap);
 
-export function prepare(data) {
+export function prepare(data, { priorGames, opponentSchedule } = advancedDefaults) {
   const schedules = Object.fromEntries(Object.keys(data.teams).map(id => [id, []]));
   for (const [home, away, hp, ap, neutral, date, title] of data.games) {
     schedules[home].push({ opp: away, pf: hp, pa: ap, site: neutral ? 0 : 1, date, title, win: hp > ap });
     schedules[away].push({ opp: home, pf: ap, pa: hp, site: neutral ? 0 : -1, date, title, win: ap > hp });
   }
   const fbs = Object.keys(data.teams).filter(id => data.teams[id][2] === 'fbs');
+  const fbsGames = Object.fromEntries(fbs.map(id => [id, schedules[id].filter(game => data.teams[game.opp][2] === 'fbs')]));
+  function winRate(team, excluded, otherExcluded) {
+    const games = fbsGames[team].filter(game => game.opp !== excluded && game.opp !== otherExcluded);
+    const wins = games.filter(game => game.win).length;
+    return (wins + priorGames / 2) / (games.length + priorGames);
+  }
   for (const id of fbs) {
     for (const game of schedules[id]) {
-      const other = data.teams[game.opp];
-      const againstFbs = schedules[game.opp].filter(g => g.opp !== id && data.teams[g.opp][2] === 'fbs');
-      const wins = againstFbs.filter(g => g.win).length;
-      game.quality = other[2] === 'fbs' ? (wins + 2) / (againstFbs.length + 4) : 0.1;
+      const opponent = game.opp;
+      game.quality = data.teams[opponent][2] === 'fbs' ? winRate(opponent, id) : 0.1;
+      if (opponentSchedule && data.teams[opponent][2] === 'fbs') {
+        const opponents = fbsGames[opponent].filter(foe => foe.opp !== id);
+        const strength = opponents.length ? mean(opponents.map(foe => winRate(foe.opp, opponent, id))) : 0.5;
+        game.quality = Math.max(0, Math.min(1, game.quality + opponentSchedule / 100 * (strength - 0.5)));
+      }
       game.expected = expectedWin(game, assumptionDefaults.homeField);
       game.result = game.win ? 0.5 : -0.5;
       game.difficulty = 0.5 - game.expected;
@@ -61,12 +72,34 @@ export function averageComponents(games, assumptions = assumptionDefaults) {
   };
 }
 
-export function rankAggregates(rows, weights = defaults, { homeField, marginCap } = assumptionDefaults) {
-  const scored = rows.map(row => ({ ...row, score: contribution({
-    result: row.components.result,
-    difficulty: row.scenarios?.homeField[homeField] ?? row.components.difficulty,
-    margin: row.scenarios?.marginCap[marginCap] ?? row.components.margin
-  }, weights) }));
+export function averageOpponentScenario(games) {
+  const wins = games.filter(game => game.win).length;
+  const publishSplit = wins >= 3 && games.length - wins >= 3;
+  const difficulties = assumptionOptions.homeField.map(homeField => games.map(game => 0.5 - expectedWin(game, homeField)));
+  return {
+    quality: mean(games.map(game => game.quality)),
+    difficulty: difficulties.map(mean),
+    winDifficulty: publishSplit ? difficulties.map(values => mean(values.map((value, i) => games[i].win ? value : 0))) : null
+  };
+}
+
+export function rankAggregates(rows, weights = defaults, { homeField, marginCap } = assumptionDefaults,
+  { priorGames, winBalance, opponentSchedule } = advancedDefaults) {
+  const baselineQuality = priorGames === advancedDefaults.priorGames && opponentSchedule === advancedDefaults.opponentSchedule;
+  const venueIndex = assumptionOptions.homeField.indexOf(homeField);
+  const scored = rows.map(row => {
+    const scenario = row.opponentScenarios?.[`${priorGames}:${opponentSchedule}`];
+    let difficulty = baselineQuality ? undefined : scenario?.difficulty[venueIndex];
+    difficulty ??= row.scenarios?.homeField[homeField] ?? row.components.difficulty;
+    if (scenario && winBalance !== advancedDefaults.winBalance) {
+      const winDifficulty = scenario.winDifficulty?.[venueIndex] ?? difficulty * (0.5 + row.components.result);
+      const lossDifficulty = difficulty - winDifficulty;
+      difficulty = winDifficulty * Math.min(1, winBalance / 50) + lossDifficulty * Math.min(1, (100 - winBalance) / 50);
+    }
+    return { ...row, scheduleQuality: baselineQuality ? row.scheduleQuality : scenario?.quality ?? row.scheduleQuality,
+      score: contribution({ result: row.components.result, difficulty,
+        margin: row.scenarios?.marginCap[marginCap] ?? row.components.margin }, weights) };
+  });
   return orderRankings(scored, row => row.gamesPlayed, row => row.team);
 }
 

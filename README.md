@@ -1,6 +1,6 @@
 # College Football Résumé Lab
 
-A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. Open **Ranking weights** to adjust the scoring weights, margin cap and home-field adjustment. The defaults are weights of 100, 75 and 15, a 21-point margin cap and a 6-percentage-point home-field adjustment. The browser updates the Lab rankings and CSV using team-level season averages. The local private preview also provides game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
+A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. Open **Ranking weights** to adjust scoring weights, margin cap and home-field adjustment, or **Advanced** for opponent record smoothing, win/loss adjustment balance and opponents’ schedules. The browser updates the Lab rankings and CSV using team-level season averages. The local private preview also provides game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
 
 ## Run and validate
 
@@ -35,6 +35,8 @@ The automated suite covers input validation, independent ranking arithmetic, los
 ## Methodology
 
 For each team, compute the mean game contribution. Start with a signed result of ±0.5. Estimate opponent quality as `(opponent FBS wins + 2) / (opponent FBS games + 4)` after excluding all games in the head-to-head series. Assign non-FBS opponents a fixed 0.10 quality. Expectation is `1 - quality + venue`, bounded between 0.05 and 0.95. Venue is +0.06 at home, −0.06 away and zero at neutral sites. These are model parameters and the expectation serves as a benchmark for résumé credit.
+
+Opponent smoothing adjusts the number of prior games, split evenly between wins and losses. Opponents’ schedules adjusts an opponent’s quality by a share of its opponents’ average smoothed win rate relative to .500, using eligible FBS matchups and excluding games against the original two teams from the second-layer win rates. The win/loss control runs from opponent adjustment for losses only at 0, through full adjustment for both at 50, to wins only at 100. If a team has fewer than three wins or three losses, the public release estimates both outcome groups using the overall season average and the team’s win–loss record. Defaults are four prior games, a balance of 50 and zero opponents’ schedule adjustment.
 
 Multiply the signed result by the results weight. Add `(0.5 - expectation)` times the smaller of the opponent and results weights. Add the signed scoring margin, capped at the selected point limit and divided by twice that cap, times the margin weight. This keeps the maximum margin contribution comparable across settings. Losses score at most zero under the full slider range. Schedule quality is descriptive and the model uses opponent difficulty once. Conference ratings use the default home-field adjustment. Ties in scores rounded to nine decimals are resolved alphabetically. Teams without results sort below teams with completed games.
 

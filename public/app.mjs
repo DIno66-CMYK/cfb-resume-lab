@@ -1,9 +1,10 @@
-import { assumptionDefaults, assumptionOptions, bracket, conferences, contribution, defaults,
+import { advancedDefaults, advancedOptions, assumptionDefaults, assumptionOptions, bracket, conferences, contribution, defaults,
   gameComponents, prepare, rank, rankAggregates, record, select2026 } from './model.mjs';
 
 const get = id => document.getElementById(id);
 const weights = { ...defaults };
 const assumptions = { ...assumptionDefaults };
+const advanced = { ...advancedDefaults };
 const picks = {};
 let data, prepared, league, rankings, currentPage = 'national', manifest;
 let isPreview = false;
@@ -187,7 +188,7 @@ function render() {
 }
 function update() {
   if (!isPreview) {
-    rankings = rankAggregates(data.rankings, weights, assumptions);
+    rankings = rankAggregates(data.rankings, weights, assumptions, advanced);
     return;
   }
   rankings = rank(data, prepared, weights, assumptions).map(({ id, games, sos, ...row }) => ({
@@ -234,6 +235,7 @@ function resetSliders(prefix, selected, preset) {
 function resetSettings() {
   resetSliders('weight', weights, isPreview ? defaults : data.weights);
   resetSliders('assumption', assumptions, isPreview ? assumptionDefaults : data.assumptions ?? assumptionDefaults);
+  resetSliders('advanced', advanced, data.advanced ?? advancedDefaults);
 }
 
 async function json(path) {
@@ -255,6 +257,8 @@ async function load() {
   get('ranking-weights').open = isPreview;
   get('fixed-weights').hidden = adjustable;
   get('scoring-assumptions').hidden = !isPreview && !data.assumptions;
+  get('advanced-settings').hidden = isPreview || !data.advanced;
+  get('advanced-settings').open = false;
   get('notice').textContent = current.notice || '';
   if (isPreview) {
     prepared = prepare(data);
@@ -286,10 +290,11 @@ async function load() {
 function download() {
   if (!data) return;
   const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality',
-    ...Object.keys(weights), 'margin_cap', 'home_field_pp'];
+    ...Object.keys(weights), 'margin_cap', 'home_field_pp', 'opponent_prior_games', 'win_loss_balance', 'opponent_schedule_pct'];
   const rows = rankings.map(r => [data.season, data.through, r.rank, r.team, r.conference, r.record, r.gamesPlayed,
     r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '',
-    ...Object.values(weights), assumptions.marginCap, assumptions.homeField]);
+    ...Object.values(weights), assumptions.marginCap, assumptions.homeField,
+    advanced.priorGames, advanced.winBalance, advanced.opponentSchedule]);
   const csv = [fields, ...rows].map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   el('a', undefined, { href: url, download: `cfb-resume-${data.season}.csv` }).click();
@@ -305,6 +310,11 @@ setupSliders('weights', 'weight', weights, {
 setupSliders('assumptions', 'assumption', assumptions, {
   marginCap: { label: 'Margin cap', values: assumptionOptions.marginCap, unit: 'points' },
   homeField: { label: 'Home-field adjustment', values: assumptionOptions.homeField, unit: 'percentage points' }
+});
+setupSliders('advanced', 'advanced', advanced, {
+  priorGames: { label: 'Opponent record smoothing', values: advancedOptions.priorGames, unit: 'prior games' },
+  winBalance: { label: 'Win quality vs. loss forgiveness' },
+  opponentSchedule: { label: 'Opponents’ schedules', values: advancedOptions.opponentSchedule, unit: 'percent' }
 });
 get('reset').onclick = () => { resetSettings(); update(); render(); };
 for (const button of document.querySelectorAll('[data-page]')) button.onclick = () => show(button.dataset.page);

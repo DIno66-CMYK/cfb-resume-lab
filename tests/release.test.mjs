@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
-import { prepare, rank, rankAggregates } from '../public/model.mjs';
+import { assumptionDefaults, assumptionOptions, gameComponents, prepare, rank, rankAggregates } from '../public/model.mjs';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const keys = (value, fields) => assert.deepEqual(Object.keys(value).sort(), fields.split(' ').sort());
@@ -23,7 +23,7 @@ test('the deployable directory contains only the app and the derived 2026 releas
 
 test('the public JSON contains season, team, conference and CFP summaries only', () => {
   const data = read('public/seasons/2026-summary.json');
-  keys(data, 'format season through completedGames weights rankings conference cfp source scheduleSource scheduleLicense rankingsSource rulesSource');
+  keys(data, 'format season through completedGames weights assumptions rankings conference cfp source scheduleSource scheduleLicense rankingsSource rulesSource');
   assert.equal(data.format, 'derived');
   assert.equal(data.season, 2026);
   assert.match(data.through, /^\d{4}-\d{2}-\d{2}$/);
@@ -32,10 +32,11 @@ test('the public JSON contains season, team, conference and CFP summaries only',
     assert.equal(typeof data[field], 'string');
   }
   assert.deepEqual(data.weights, { results: 100, opponents: 75, margin: 15 });
+  assert.deepEqual(data.assumptions, { marginCap: 21, homeField: 6 });
   assert.equal(data.rankings.length, 138);
   const byTeam = new Map();
   for (const [index, row] of data.rankings.entries()) {
-    keys(row, 'rank team conference record gamesPlayed score scheduleQuality components');
+    keys(row, 'rank team conference record gamesPlayed score scheduleQuality components scenarios');
     assert.equal(row.rank, index + 1);
     assert.equal(typeof row.team, 'string');
     assert.equal(typeof row.conference, 'string');
@@ -45,6 +46,13 @@ test('the public JSON contains season, team, conference and CFP summaries only',
     assert.ok(Number.isFinite(row.scheduleQuality));
     keys(row.components, 'result difficulty margin');
     for (const component of Object.values(row.components)) assert.ok(Number.isFinite(component) && Math.abs(component) <= 0.5);
+    keys(row.scenarios, 'homeField marginCap');
+    for (const [axis, choices] of Object.entries(assumptionOptions)) {
+      assert.deepEqual(Object.keys(row.scenarios[axis]).map(Number), choices);
+      for (const value of Object.values(row.scenarios[axis])) assert.ok(Number.isFinite(value) && Math.abs(value) <= 0.5);
+    }
+    assert.equal(row.scenarios.homeField[data.assumptions.homeField], row.components.difficulty);
+    assert.equal(row.scenarios.marginCap[data.assumptions.marginCap], row.components.margin);
     byTeam.set(row.team, row.rank);
   }
   assert.equal(byTeam.size, data.rankings.length);
@@ -79,6 +87,16 @@ test('the public JSON contains season, team, conference and CFP summaries only',
   assert.equal(boise.officialSeed, 12);
 });
 
+test('a margin cap limits blowout credit and venue changes credit in opposite directions', () => {
+  const game = { result: 0.5, quality: 0.5, pf: 28, pa: 7, site: -1 };
+  const defaultScore = gameComponents(game);
+  assert.equal(defaultScore.margin, 0.5);
+  assert.equal(gameComponents(game, { marginCap: 35, homeField: 6 }).margin, 0.3);
+  assert.ok(gameComponents(game, { marginCap: 21, homeField: 12 }).difficulty > defaultScore.difficulty);
+  assert.ok(gameComponents({ ...game, site: 1 }, { marginCap: 21, homeField: 12 }).difficulty < 0);
+  assert.equal(gameComponents({ ...game, site: 0 }, { marginCap: 21, homeField: 12 }).difficulty, 0);
+});
+
 test('public scoring restores the published defaults and recalculates the ranking for other weights', () => {
   const data = read('public/seasons/2026-summary.json');
   const initial = rankAggregates(data.rankings, data.weights);
@@ -102,12 +120,18 @@ test('public scoring matches the private game-level calculation across weight se
         for (const margin of [0, 40, 100]) cases.push({ results, opponents, margin });
       }
     }
-    for (const weights of cases) {
-      const expected = rank(snapshot, prepared, weights);
-      const actual = rankAggregates(data.rankings, weights);
-      assert.deepEqual(actual.map(row => row.team), expected.map(row => snapshot.teams[row.id][0]), JSON.stringify(weights));
-      for (const [index, row] of actual.entries()) {
-        assert.ok(Math.abs(row.score - expected[index].score) < 1e-10, `${row.team} at ${JSON.stringify(weights)}`);
+    for (const marginCap of assumptionOptions.marginCap) {
+      for (const homeField of assumptionOptions.homeField) {
+        const assumptions = { ...assumptionDefaults, marginCap, homeField };
+        for (const weights of cases) {
+          const expected = rank(snapshot, prepared, weights, assumptions);
+          const actual = rankAggregates(data.rankings, weights, assumptions);
+          const settings = JSON.stringify({ weights, assumptions });
+          assert.deepEqual(actual.map(row => row.team), expected.map(row => snapshot.teams[row.id][0]), settings);
+          for (const [index, row] of actual.entries()) {
+            assert.ok(Math.abs(row.score - expected[index].score) < 1e-10, `${row.team} at ${settings}`);
+          }
+        }
       }
     }
   });

@@ -1,8 +1,9 @@
-import { bracket, conferences, contribution, defaults, prepare, rank, rankAggregates, record, select2026 } from './model.mjs';
+import { assumptionDefaults, assumptionOptions, bracket, conferences, contribution, defaults,
+  gameComponents, prepare, rank, rankAggregates, record, select2026 } from './model.mjs';
 
 const get = id => document.getElementById(id);
 const weights = { ...defaults };
-const labels = { results: 'Game results', opponents: 'Opponent and venue adjustment', margin: 'Scoring margin' };
+const assumptions = { ...assumptionDefaults };
 const picks = {};
 let data, prepared, league, rankings, currentPage = 'national', manifest;
 let isPreview = false;
@@ -95,7 +96,8 @@ function teamCard(id) {
   const panel = el('article');
   panel.append(el('h3', name(id)), el('p', `No. ${row.rank} · ${group(id)} · ${row.record} · Score ${row.gamesPlayed ? score(row.score) : '—'} · Schedule quality ${row.gamesPlayed ? pct(row.scheduleQuality) : '—'}`));
   panel.append(table(`${name(id)} schedule`, ['Opponent', 'Site', 'Result', 'Quality', 'Points'],
-    prepared.schedules[id].map(g => [name(g.opp) + (g.title ? ' (title game)' : ''), site(g.site), result(g), pct(g.quality), score(contribution(g, weights))]), [3]));
+    prepared.schedules[id].map(g => [name(g.opp) + (g.title ? ' (title game)' : ''), site(g.site), result(g),
+      pct(g.quality), score(contribution(gameComponents(g, assumptions), weights))]), [3]));
   return panel;
 }
 function teams() {
@@ -185,45 +187,53 @@ function render() {
 }
 function update() {
   if (!isPreview) {
-    rankings = rankAggregates(data.rankings, weights);
+    rankings = rankAggregates(data.rankings, weights, assumptions);
     return;
   }
-  rankings = rank(data, prepared, weights).map(({ id, games, sos, ...row }) => ({
+  rankings = rank(data, prepared, weights, assumptions).map(({ id, games, sos, ...row }) => ({
     ...row, id, team: name(id), conference: group(id), gamesPlayed: games, scheduleQuality: sos
   }));
   clearPicks();
 }
 
-function setupWeights() {
-  for (const [key, description] of Object.entries(labels)) {
-    const id = `weight-${key}`;
-    const output = el('output', weights[key], { id: `${id}-value`, for: id, 'aria-hidden': 'true' });
-    const input = el('input', undefined, { id, type: 'range', min: 0, max: 100, value: weights[key] });
+function setSlider(input, value) {
+  input.value = value;
+  const unit = input.dataset.unit;
+  const display = unit ? `${input.value} ${unit}` : input.value;
+  get(`${input.id}-value`).value = display;
+  if (unit) input.setAttribute('aria-valuetext', display);
+}
+
+function setupSliders(container, prefix, selected, controls) {
+  for (const [key, { label: description, values = [0, 1, 100], unit = '' }] of Object.entries(controls)) {
+    const id = `${prefix}-${key}`;
+    const output = el('output', undefined, { id: `${id}-value`, for: id, 'aria-hidden': 'true' });
+    const input = el('input', undefined, { id, type: 'range', min: values[0], max: values.at(-1),
+      step: values[1] - values[0], 'data-unit': unit });
     const label = el('label', undefined, { for: id });
     const line = el('span', description + ' ');
     line.append(output);
     label.append(line, input);
-    get('weights').append(label);
+    get(container).append(label);
     input.oninput = () => {
-      weights[key] = +input.value;
-      output.value = input.value;
+      selected[key] = +input.value;
+      setSlider(input, selected[key]);
       update();
       render();
     };
   }
-  get('reset').onclick = () => {
-    resetWeights();
-    update();
-    render();
-  };
 }
 
-function resetWeights() {
-  for (const [key, value] of Object.entries(isPreview ? defaults : data.weights)) {
-    weights[key] = value;
-    get(`weight-${key}`).value = value;
-    get(`weight-${key}-value`).value = value;
+function resetSliders(prefix, selected, preset) {
+  for (const [key, value] of Object.entries(preset)) {
+    selected[key] = value;
+    setSlider(get(`${prefix}-${key}`), value);
   }
+}
+
+function resetSettings() {
+  resetSliders('weight', weights, isPreview ? defaults : data.weights);
+  resetSliders('assumption', assumptions, isPreview ? assumptionDefaults : data.assumptions ?? assumptionDefaults);
 }
 
 async function json(path) {
@@ -244,6 +254,7 @@ async function load() {
   get('ranking-weights').hidden = !adjustable;
   get('ranking-weights').open = isPreview;
   get('fixed-weights').hidden = adjustable;
+  get('scoring-assumptions').hidden = !isPreview && !data.assumptions;
   get('notice').textContent = current.notice || '';
   if (isPreview) {
     prepared = prepare(data);
@@ -257,7 +268,7 @@ async function load() {
     prepared = undefined;
     league = data.conference;
   }
-  resetWeights();
+  resetSettings();
   if (adjustable) {
     update();
   } else {
@@ -274,9 +285,11 @@ async function load() {
 
 function download() {
   if (!data) return;
-  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality', ...Object.keys(weights)];
+  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality',
+    ...Object.keys(weights), 'margin_cap', 'home_field_pp'];
   const rows = rankings.map(r => [data.season, data.through, r.rank, r.team, r.conference, r.record, r.gamesPlayed,
-    r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '', ...Object.values(weights)]);
+    r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '',
+    ...Object.values(weights), assumptions.marginCap, assumptions.homeField]);
   const csv = [fields, ...rows].map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   el('a', undefined, { href: url, download: `cfb-resume-${data.season}.csv` }).click();
@@ -284,7 +297,16 @@ function download() {
 }
 
 const failed = error => { get('notice').textContent = error.message; };
-setupWeights();
+setupSliders('weights', 'weight', weights, {
+  results: { label: 'Game results' },
+  opponents: { label: 'Opponent and venue adjustment' },
+  margin: { label: 'Scoring margin' }
+});
+setupSliders('assumptions', 'assumption', assumptions, {
+  marginCap: { label: 'Margin cap', values: assumptionOptions.marginCap, unit: 'points' },
+  homeField: { label: 'Home-field adjustment', values: assumptionOptions.homeField, unit: 'percentage points' }
+});
+get('reset').onclick = () => { resetSettings(); update(); render(); };
 for (const button of document.querySelectorAll('[data-page]')) button.onclick = () => show(button.dataset.page);
 for (const id of ['query', 'filter', 'team-a', 'team-b', 'conference-filter']) get(id).oninput = render;
 get('field').onchange = get('clear-picks').onclick = () => { clearPicks(); render(); };

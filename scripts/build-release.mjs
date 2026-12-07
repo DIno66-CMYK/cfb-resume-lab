@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { averageComponents, conferences, defaults, prepare, rank, record } from '../public/model.mjs';
+import { assumptionDefaults, assumptionOptions, averageComponents, conferences, defaults, prepare, rank, record } from '../public/model.mjs';
 
 const read = relative => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 const settings = read('../config/2026.json');
@@ -15,16 +15,25 @@ if (snapshot.season !== settings.season || snapshot.through !== settings.through
 const prepared = prepare(snapshot);
 const league = conferences(snapshot, prepared);
 const fixedPrecision = value => Number(value.toFixed(9));
-const rankings = rank(snapshot, prepared).map(row => ({
-  rank: row.rank,
-  team: snapshot.teams[row.id][0],
-  conference: snapshot.teams[row.id][1],
-  record: row.record,
-  gamesPlayed: row.games,
-  score: fixedPrecision(row.score),
-  scheduleQuality: fixedPrecision(row.sos),
-  components: averageComponents(prepared.schedules[row.id])
-}));
+const rankings = rank(snapshot, prepared).map(row => {
+  const games = prepared.schedules[row.id];
+  return {
+    rank: row.rank,
+    team: snapshot.teams[row.id][0],
+    conference: snapshot.teams[row.id][1],
+    record: row.record,
+    gamesPlayed: row.games,
+    score: fixedPrecision(row.score),
+    scheduleQuality: fixedPrecision(row.sos),
+    components: averageComponents(games),
+    scenarios: {
+      homeField: Object.fromEntries(assumptionOptions.homeField.map(homeField =>
+        [homeField, averageComponents(games, { ...assumptionDefaults, homeField }).difficulty])),
+      marginCap: Object.fromEntries(assumptionOptions.marginCap.map(marginCap =>
+        [marginCap, averageComponents(games, { ...assumptionDefaults, marginCap }).margin]))
+    }
+  };
+});
 const byTeam = new Map(rankings.map(row => [row.team, row]));
 const official = new Map(settings.rankings.map(([team, standing], i) => [team, { rank: i + 1, standing }]));
 const seeds = new Map(settings.seeds.map((team, i) => [team, i + 1]));
@@ -44,6 +53,7 @@ const results = {
   through: settings.through,
   completedGames: snapshot.games.length,
   weights: defaults,
+  assumptions: assumptionDefaults,
   rankings,
   conference: {
     strength: league.strength.map(row => ({

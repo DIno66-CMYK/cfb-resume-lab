@@ -1,7 +1,10 @@
 export const defaults = { results: 100, opponents: 75, margin: 15 };
+export const assumptionDefaults = { marginCap: 21, homeField: 6 };
+export const assumptionOptions = { marginCap: [7, 14, 21, 28, 35], homeField: [0, 2, 4, 6, 8, 10, 12] };
 export const record = rows => [rows.filter(g => g.win).length, rows.filter(g => !g.win).length].join('–');
 const mean = values => values.length ? values.reduce((a, b) => a + b, 0) / values.length : 0;
-const locationAdjustment = 0.06;
+const expectedWin = (game, homeField) => Math.max(0.05, Math.min(0.95, 1 - game.quality + homeField / 100 * game.site));
+const cappedMargin = (game, cap) => Math.max(-cap, Math.min(cap, game.pf - game.pa)) / (2 * cap);
 
 export function prepare(data) {
   const schedules = Object.fromEntries(Object.keys(data.teams).map(id => [id, []]));
@@ -16,20 +19,20 @@ export function prepare(data) {
       const againstFbs = schedules[game.opp].filter(g => g.opp !== id && data.teams[g.opp][2] === 'fbs');
       const wins = againstFbs.filter(g => g.win).length;
       game.quality = other[2] === 'fbs' ? (wins + 2) / (againstFbs.length + 4) : 0.1;
-      game.expected = Math.max(0.05, Math.min(0.95, 1 - game.quality + locationAdjustment * game.site));
+      game.expected = expectedWin(game, assumptionDefaults.homeField);
       game.result = game.win ? 0.5 : -0.5;
       game.difficulty = 0.5 - game.expected;
-      game.margin = Math.sign(game.pf - game.pa) * Math.min(Math.abs(game.pf - game.pa), 21) / 42;
+      game.margin = cappedMargin(game, assumptionDefaults.marginCap);
     }
   }
   return { fbs, schedules };
 }
 
-export function rank(data, prepared, weights = defaults) {
+export function rank(data, prepared, weights = defaults, assumptions = assumptionDefaults) {
   const { fbs, schedules } = prepared;
   const rows = fbs.map(id => {
     const games = schedules[id];
-    const score = mean(games.map(g => contribution(g, weights)));
+    const score = mean(games.map(game => contribution(gameComponents(game, assumptions), weights)));
     return { id, score, record: record(games), games: games.length, sos: mean(games.map(g => g.quality)) };
   });
   return orderRankings(rows, row => row.games, row => data.teams[row.id][0]);
@@ -41,16 +44,29 @@ function orderRankings(rows, gamesPlayed, teamName) {
     .map((row, i) => ({ ...row, rank: i + 1 }));
 }
 
-export function averageComponents(games) {
+export function gameComponents(game, { homeField, marginCap } = assumptionDefaults) {
   return {
-    result: mean(games.map(game => game.result)),
-    difficulty: mean(games.map(game => game.difficulty)),
-    margin: mean(games.map(game => game.margin))
+    result: game.result,
+    difficulty: 0.5 - expectedWin(game, homeField),
+    margin: cappedMargin(game, marginCap)
   };
 }
 
-export function rankAggregates(rows, weights = defaults) {
-  const scored = rows.map(row => ({ ...row, score: contribution(row.components, weights) }));
+export function averageComponents(games, assumptions = assumptionDefaults) {
+  const components = games.map(game => gameComponents(game, assumptions));
+  return {
+    result: mean(components.map(game => game.result)),
+    difficulty: mean(components.map(game => game.difficulty)),
+    margin: mean(components.map(game => game.margin))
+  };
+}
+
+export function rankAggregates(rows, weights = defaults, { homeField, marginCap } = assumptionDefaults) {
+  const scored = rows.map(row => ({ ...row, score: contribution({
+    result: row.components.result,
+    difficulty: row.scenarios?.homeField[homeField] ?? row.components.difficulty,
+    margin: row.scenarios?.marginCap[marginCap] ?? row.components.margin
+  }, weights) }));
   return orderRankings(scored, row => row.gamesPlayed, row => row.team);
 }
 

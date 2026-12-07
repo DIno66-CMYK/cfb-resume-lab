@@ -1,6 +1,6 @@
 # College Football Résumé Lab
 
-A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. Open **Ranking weights** to adjust results, opponent and venue adjustment, and scoring margin. The defaults are 100, 75 and 15. The browser adjusts the Lab rankings and CSV using three season averages per team. The local private preview also provides game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
+A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. Open **Ranking weights** to adjust the scoring weights, margin cap and home-field adjustment. The defaults are weights of 100, 75 and 15, a 21-point margin cap and a 6-percentage-point home-field adjustment. The browser updates the Lab rankings and CSV using team-level season averages. The local private preview also provides game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
 
 ## Run and validate
 
@@ -36,7 +36,7 @@ The automated suite covers input validation, independent ranking arithmetic, los
 
 For each team, compute the mean game contribution. Start with a signed result of ±0.5. Estimate opponent quality as `(opponent FBS wins + 2) / (opponent FBS games + 4)` after excluding all games in the head-to-head series. Assign non-FBS opponents a fixed 0.10 quality. Expectation is `1 - quality + venue`, bounded between 0.05 and 0.95. Venue is +0.06 at home, −0.06 away and zero at neutral sites. These are model parameters and the expectation serves as a benchmark for résumé credit.
 
-Multiply the signed result by the results weight. Add `(0.5 - expectation)` times the smaller of the opponent and results weights. Add signed scoring margin, capped at 21 points and divided by 42, times the margin weight. Default weights are 100, 75 and 15. Losses score at most zero under the full slider range. Schedule quality is descriptive and the model uses opponent difficulty once. Conference ratings never change team scores. Ties in scores rounded to nine decimals are resolved alphabetically. Teams without results sort below teams with completed games.
+Multiply the signed result by the results weight. Add `(0.5 - expectation)` times the smaller of the opponent and results weights. Add the signed scoring margin, capped at the selected point limit and divided by twice that cap, times the margin weight. This keeps the maximum margin contribution comparable across settings. Losses score at most zero under the full slider range. Schedule quality is descriptive and the model uses opponent difficulty once. Conference ratings use the default home-field adjustment. Ties in scores rounded to nine decimals are resolved alphabetically. Teams without results sort below teams with completed games.
 
 Conference strength uses cross-affiliation FBS games and sums `actual result - expectation` across a team's conference, divided by the sample size plus 12. This shrinks sparse results toward zero. This metric estimates collective performance against the benchmark and can still be affected by schedule composition. Independents are reported as a separate group.
 

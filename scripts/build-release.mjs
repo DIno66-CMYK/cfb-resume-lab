@@ -1,7 +1,7 @@
 import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { conferences, defaults, prepare, rank, record } from '../public/model.mjs';
+import { averageComponents, conferences, defaults, prepare, rank, record } from '../public/model.mjs';
 
 const read = relative => JSON.parse(readFileSync(new URL(relative, import.meta.url), 'utf8'));
 const settings = read('../config/2026.json');
@@ -22,7 +22,8 @@ const rankings = rank(snapshot, prepared).map(row => ({
   record: row.record,
   gamesPlayed: row.games,
   score: fixedPrecision(row.score),
-  scheduleQuality: fixedPrecision(row.sos)
+  scheduleQuality: fixedPrecision(row.sos),
+  components: averageComponents(prepared.schedules[row.id])
 }));
 const byTeam = new Map(rankings.map(row => [row.team, row]));
 const official = new Map(settings.rankings.map(([team, standing], i) => [team, { rank: i + 1, standing }]));

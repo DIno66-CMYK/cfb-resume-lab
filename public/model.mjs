@@ -27,17 +27,35 @@ export function prepare(data) {
 
 export function rank(data, prepared, weights = defaults) {
   const { fbs, schedules } = prepared;
-  return fbs.map(id => {
+  const rows = fbs.map(id => {
     const games = schedules[id];
     const score = mean(games.map(g => contribution(g, weights)));
     return { id, score, record: record(games), games: games.length, sos: mean(games.map(g => g.quality)) };
-  }).sort((a, b) => Number(b.games > 0) - Number(a.games > 0) || Math.round(b.score * 1e9) - Math.round(a.score * 1e9)
-    || data.teams[a.id][0].localeCompare(data.teams[b.id][0], 'en'))
+  });
+  return orderRankings(rows, row => row.games, row => data.teams[row.id][0]);
+}
+
+function orderRankings(rows, gamesPlayed, teamName) {
+  return rows.sort((a, b) => Number(gamesPlayed(b) > 0) - Number(gamesPlayed(a) > 0)
+    || Math.round(b.score * 1e9) - Math.round(a.score * 1e9) || teamName(a).localeCompare(teamName(b), 'en'))
     .map((row, i) => ({ ...row, rank: i + 1 }));
 }
 
-export function contribution(game, { results, opponents, margin }) {
-  return results * game.result + Math.min(results, opponents) * game.difficulty + margin * game.margin;
+export function averageComponents(games) {
+  return {
+    result: mean(games.map(game => game.result)),
+    difficulty: mean(games.map(game => game.difficulty)),
+    margin: mean(games.map(game => game.margin))
+  };
+}
+
+export function rankAggregates(rows, weights = defaults) {
+  const scored = rows.map(row => ({ ...row, score: contribution(row.components, weights) }));
+  return orderRankings(scored, row => row.gamesPlayed, row => row.team);
+}
+
+export function contribution(components, { results, opponents, margin }) {
+  return results * components.result + Math.min(results, opponents) * components.difficulty + margin * components.margin;
 }
 
 export function conferences(data, prepared) {

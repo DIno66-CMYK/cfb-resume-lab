@@ -1,6 +1,6 @@
 # College Football Résumé Lab
 
-A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. The public 2026 Selection Day release uses fixed weights of 100 for results, 75 for opponent and venue adjustment, and 15 for margin. The local private preview adds live weights, game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
+A static college football dashboard with national résumé rankings, aggregate conference results, an official CFP comparison and a ranking CSV export. Open **Ranking weights** to adjust results, opponent and venue adjustment, and scoring margin. The defaults are 100, 75 and 15. The browser adjusts the Lab rankings and CSV using three season averages per team. The local private preview also provides game-by-game team views, common opponents, conference head-to-head records and the playoff simulator.
 
 ## Run and validate
 

@@ -1,4 +1,4 @@
-import { bracket, conferences, contribution, defaults, prepare, rank, record, select2026 } from './model.mjs';
+import { bracket, conferences, contribution, defaults, prepare, rank, rankAggregates, record, select2026 } from './model.mjs';
 
 const get = id => document.getElementById(id);
 const weights = { ...defaults };
@@ -157,9 +157,10 @@ function renderBracket() {
 
 function playoffs() {
   if (isPreview) renderBracket();
+  const labRanks = new Map(rankings.map(row => [row.team, row.rank]));
   const rows = isPreview ? data.rankings.map(([team, standing], index) => [
-    index + 1, team, standing, data.seeds.indexOf(team) + 1 || '—', ranked(findTeam(team))?.rank ?? '—'
-  ]) : data.cfp.map(row => [row.officialRank ?? '—', row.team, row.record, row.officialSeed ?? '—', row.labRank]);
+    index + 1, team, standing, data.seeds.indexOf(team) + 1 || '—', labRanks.get(team) ?? '—'
+  ]) : data.cfp.map(row => [row.officialRank ?? '—', row.team, row.record, row.officialSeed ?? '—', labRanks.get(row.team) ?? '—']);
   get('cfp-compare').replaceChildren(rows.length ? table('Official CFP comparison',
     ['CFP rank', 'Team', 'W–L', 'CFP seed', 'Lab rank'], rows) : el('p', 'Official CFP rankings are unavailable for this season.'));
 }
@@ -183,6 +184,10 @@ function render() {
   if (data) ({ national, conference, teams, playoff: playoffs, method: methodology })[currentPage]();
 }
 function update() {
+  if (!isPreview) {
+    rankings = rankAggregates(data.rankings, weights);
+    return;
+  }
   rankings = rank(data, prepared, weights).map(({ id, games, sos, ...row }) => ({
     ...row, id, team: name(id), conference: group(id), gamesPlayed: games, scheduleQuality: sos
   }));
@@ -192,7 +197,7 @@ function update() {
 function setupWeights() {
   for (const [key, description] of Object.entries(labels)) {
     const id = `weight-${key}`;
-    const output = el('output', weights[key], { for: id });
+    const output = el('output', weights[key], { id: `${id}-value`, for: id, 'aria-hidden': 'true' });
     const input = el('input', undefined, { id, type: 'range', min: 0, max: 100, value: weights[key] });
     const label = el('label', undefined, { for: id });
     const line = el('span', description + ' ');
@@ -202,19 +207,23 @@ function setupWeights() {
     input.oninput = () => {
       weights[key] = +input.value;
       output.value = input.value;
-      if (isPreview) {
-        update();
-        render();
-      }
+      update();
+      render();
     };
   }
   get('reset').onclick = () => {
-    for (const [key, value] of Object.entries(defaults)) {
-      const input = get(`weight-${key}`);
-      input.value = value;
-      input.dispatchEvent(new Event('input'));
-    }
+    resetWeights();
+    update();
+    render();
   };
+}
+
+function resetWeights() {
+  for (const [key, value] of Object.entries(isPreview ? defaults : data.weights)) {
+    weights[key] = value;
+    get(`weight-${key}`).value = value;
+    get(`weight-${key}-value`).value = value;
+  }
 }
 
 async function json(path) {
@@ -230,8 +239,11 @@ async function load() {
   isPreview = current.preview === true;
   if (!isPreview && snapshot.format !== 'derived') throw new Error('The public season requires derived results.');
   data = snapshot;
+  const adjustable = isPreview || data.rankings.every(row => row.components);
   for (const control of document.querySelectorAll('[data-preview-only]')) control.hidden = !isPreview;
-  get('fixed-weights').hidden = isPreview;
+  get('ranking-weights').hidden = !adjustable;
+  get('ranking-weights').open = isPreview;
+  get('fixed-weights').hidden = adjustable;
   get('notice').textContent = current.notice || '';
   if (isPreview) {
     prepared = prepare(data);
@@ -241,13 +253,16 @@ async function load() {
     options(get('team-a'), teams);
     options(get('team-b'), [['', 'No comparison'], ...teams]);
     get('field').value = data.seeds.length ? 'official' : 'lab';
-    if (!get('weights').childElementCount) setupWeights();
-    update();
   } else {
     prepared = undefined;
     league = data.conference;
+  }
+  resetWeights();
+  if (adjustable) {
+    update();
+  } else {
     rankings = data.rankings;
-    const { results, opponents, margin } = data.weights;
+    const { results, opponents, margin } = weights;
     get('fixed-weights').textContent = `Fixed weights · Results ${results} · Opponent and venue ${opponents} · Margin ${margin}`;
   }
   const groups = [...new Set(rankings.map(row => row.conference))].sort().map(group => [group, group]);
@@ -259,10 +274,9 @@ async function load() {
 
 function download() {
   if (!data) return;
-  const activeWeights = isPreview ? weights : data.weights;
-  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality', ...Object.keys(activeWeights)];
+  const fields = ['season', 'through', 'rank', 'team', 'conference', 'record', 'games', 'score', 'opponent_quality', ...Object.keys(weights)];
   const rows = rankings.map(r => [data.season, data.through, r.rank, r.team, r.conference, r.record, r.gamesPlayed,
-    r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '', ...Object.values(activeWeights)]);
+    r.gamesPlayed ? r.score.toFixed(9) : '', r.gamesPlayed ? r.scheduleQuality.toFixed(9) : '', ...Object.values(weights)]);
   const csv = [fields, ...rows].map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
   const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   el('a', undefined, { href: url, download: `cfb-resume-${data.season}.csv` }).click();
@@ -270,6 +284,7 @@ function download() {
 }
 
 const failed = error => { get('notice').textContent = error.message; };
+setupWeights();
 for (const button of document.querySelectorAll('[data-page]')) button.onclick = () => show(button.dataset.page);
 for (const id of ['query', 'filter', 'team-a', 'team-b', 'conference-filter']) get(id).oninput = render;
 get('field').onchange = get('clear-picks').onclick = () => { clearPicks(); render(); };

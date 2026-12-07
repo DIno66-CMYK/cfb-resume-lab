@@ -29,7 +29,7 @@
     <section id="national" aria-labelledby="national-title">
       <h2 id="national-title">National rankings</h2>
       <p id="fixed-weights" hidden></p>
-      <details class="panel" data-preview-only hidden open>
+      <details class="panel" id="ranking-weights" hidden>
         <summary>Ranking weights</summary>
         <div id="weights" class="grid"></div>
         <button type="button" id="reset">Reset weights</button>
@@ -77,6 +77,7 @@
         <h3>Team scores</h3>
         <p>Each team’s score is the mean of its completed-game scores. A win starts at +0.5 and a loss at −0.5, multiplied by the results weight. Opponent quality is the opponent’s FBS win rate against other teams, with two wins and two losses added for small-sample stability. Non-FBS opponents use a fixed 0.10 quality.</p>
         <p>Expected win credit is 1 minus opponent quality, adjusted by +0.06 at home or −0.06 away and bounded between 0.05 and 0.95. The opponent adjustment is 0.5 minus that expectation. Its effective weight is capped at the results weight. The margin component uses signed point differential capped at 21 and divided by 42.</p>
+        <p>The public dashboard recalculates team scores using three season averages per team. The rankings, Lab ranks in the CFP comparison and rankings CSV use the selected weights.</p>
         <p>A hard loss may cost less than an easy loss. Every loss contributes zero or less at all supported settings. Strength of schedule is displayed as mean opponent quality. Conference standings, playoff rankings and preseason ratings never enter team scores.</p>
         <h3>Conference strength</h3>
         <p>For every FBS game between different affiliations, subtract the expected win credit from 1 for a win or 0 for a loss. Divide the conference’s sum by its number of games plus 12. Power Four membership is used for descriptive splits and applicable CFP rules.</p>

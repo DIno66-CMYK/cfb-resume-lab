@@ -16,7 +16,12 @@
       "record": "13–0",
       "gamesPlayed": 13,
       "score": 54.914835165,
-      "scheduleQuality": 0.508791209
+      "scheduleQuality": 0.508791209,
+      "components": {
+        "result": 0.5,
+        "difficulty": 0.00032967032967035927,
+        "margin": 0.326007326007326
+      }
     },
     {
       "rank": 2,
@@ -25,7 +30,12 @@
       "record": "12–1",
       "gamesPlayed": 13,
       "score": 47.604395604,
-      "scheduleQuality": 0.501282051
+      "scheduleQuality": 0.501282051,
+      "components": {
+        "result": 0.4230769230769231,
+        "difficulty": -0.011794871794871781,
+        "margin": 0.4120879120879121
+      }
     },
     {
       "rank": 3,
@@ -34,7 +44,12 @@
       "record": "11–1",
       "gamesPlayed": 12,
       "score": 46.956043956,
-      "scheduleQuality": 0.501556777
+      "scheduleQuality": 0.501556777,
+      "components": {
+        "result": 0.4166666666666667,
+        "difficulty": -0.008443223443223425,
+        "margin": 0.39484126984126977
+      }
     },
     {
       "rank": 4,
@@ -43,7 +58,12 @@
       "record": "12–1",
       "gamesPlayed": 13,
       "score": 45.524725275,
-      "scheduleQuality": 0.474725275
+      "scheduleQuality": 0.474725275,
+      "components": {
+        "result": 0.4230769230769231,
+        "difficulty": -0.02450549450549451,
+        "margin": 0.33699633699633696
+      }
     },
     {
       "rank": 5,
@@ -52,7 +72,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 42.717032967,
-      "scheduleQuality": 0.558241758
+      "scheduleQuality": 0.558241758,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": 0.049780219780219764,
+        "margin": 0.29120879120879123
+      }
     },
     {
       "rank": 6,
@@ -61,7 +86,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 37.854395604,
-      "scheduleQuality": 0.497435897
+      "scheduleQuality": 0.497435897,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.011025641025641023,
+        "margin": 0.27106227106227104
+      }
     },
     {
       "rank": 7,
@@ -70,7 +100,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 37.651098901,
-      "scheduleQuality": 0.491208791
+      "scheduleQuality": 0.491208791,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.012637362637362651,
+        "margin": 0.26556776556776557
+      }
     },
     {
       "rank": 8,
@@ -79,7 +114,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 37.038461538,
-      "scheduleQuality": 0.496886447
+      "scheduleQuality": 0.496886447,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.020805860805860818,
+        "margin": 0.26556776556776557
+      }
     },
     {
       "rank": 9,
@@ -88,7 +128,12 @@
       "record": "10–2",
       "gamesPlayed": 12,
       "score": 36.217261905,
-      "scheduleQuality": 0.503968254
+      "scheduleQuality": 0.503968254,
+      "components": {
+        "result": 0.3333333333333333,
+        "difficulty": -0.005198412698412684,
+        "margin": 0.21825396825396823
+      }
     },
     {
       "rank": 10,
@@ -97,7 +142,12 @@
       "record": "10–3",
       "gamesPlayed": 13,
       "score": 35.60989011,
-      "scheduleQuality": 0.594139194
+      "scheduleQuality": 0.594139194,
+      "components": {
+        "result": 0.2692307692307692,
+        "difficulty": 0.08029304029304031,
+        "margin": 0.17765567765567766
+      }
     },
     {
       "rank": 11,
@@ -106,7 +156,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 35.1318153,
-      "scheduleQuality": 0.488753874
+      "scheduleQuality": 0.488753874,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.015092279515356431,
+        "margin": 0.10989010989010987
+      }
     },
     {
       "rank": 12,
@@ -115,7 +170,12 @@
       "record": "10–2",
       "gamesPlayed": 12,
       "score": 35.008184524,
-      "scheduleQuality": 0.470386905
+      "scheduleQuality": 0.470386905,
+      "components": {
+        "result": 0.3333333333333333,
+        "difficulty": -0.038779761904761866,
+        "margin": 0.3055555555555556
+      }
     },
     {
       "rank": 13,
@@ -124,7 +184,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 34.937658495,
-      "scheduleQuality": 0.453198084
+      "scheduleQuality": 0.453198084,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.05064806987883911,
+        "margin": 0.27472527472527475
+      }
     },
     {
       "rank": 14,
@@ -133,7 +198,12 @@
       "record": "10–2",
       "gamesPlayed": 12,
       "score": 34.163690476,
-      "scheduleQuality": 0.465873016
+      "scheduleQuality": 0.465873016,
+      "components": {
+        "result": 0.3333333333333333,
+        "difficulty": -0.043293650793650794,
+        "margin": 0.2718253968253968
+      }
     },
     {
       "rank": 15,
@@ -142,7 +212,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 31.705357143,
-      "scheduleQuality": 0.568849206
+      "scheduleQuality": 0.568849206,
+      "components": {
+        "result": 0.25,
+        "difficulty": 0.05884920634920635,
+        "margin": 0.15277777777777776
+      }
     },
     {
       "rank": 16,
@@ -151,7 +226,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 31.497252747,
-      "scheduleQuality": 0.3996337
+      "scheduleQuality": 0.3996337,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.1042124542124542,
+        "margin": 0.3131868131868132
+      }
     },
     {
       "rank": 17,
@@ -160,7 +240,12 @@
       "record": "11–2",
       "gamesPlayed": 13,
       "score": 30.859467456,
-      "scheduleQuality": 0.419188504
+      "scheduleQuality": 0.419188504,
+      "components": {
+        "result": 0.34615384615384615,
+        "difficulty": -0.08927303465765002,
+        "margin": 0.195970695970696
+      }
     },
     {
       "rank": 18,
@@ -169,7 +254,12 @@
       "record": "10–3",
       "gamesPlayed": 13,
       "score": 29.472527473,
-      "scheduleQuality": 0.501465201
+      "scheduleQuality": 0.501465201,
+      "components": {
+        "result": 0.2692307692307692,
+        "difficulty": -0.00776556776556774,
+        "margin": 0.2087912087912088
+      }
     },
     {
       "rank": 19,
@@ -178,7 +268,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 28.657738095,
-      "scheduleQuality": 0.503571429
+      "scheduleQuality": 0.503571429,
+      "components": {
+        "result": 0.25,
+        "difficulty": -0.005595238095238079,
+        "margin": 0.2718253968253968
+      }
     },
     {
       "rank": 20,
@@ -187,7 +282,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 28.633928571,
-      "scheduleQuality": 0.518650794
+      "scheduleQuality": 0.518650794,
+      "components": {
+        "result": 0.25,
+        "difficulty": 0.019484126984126996,
+        "margin": 0.14484126984126983
+      }
     },
     {
       "rank": 21,
@@ -196,7 +296,12 @@
       "record": "10–3",
       "gamesPlayed": 13,
       "score": 28.178571429,
-      "scheduleQuality": 0.463003663
+      "scheduleQuality": 0.463003663,
+      "components": {
+        "result": 0.2692307692307692,
+        "difficulty": -0.03161172161172163,
+        "margin": 0.24175824175824176
+      }
     },
     {
       "rank": 22,
@@ -205,7 +310,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 25.681547619,
-      "scheduleQuality": 0.469047619
+      "scheduleQuality": 0.469047619,
+      "components": {
+        "result": 0.25,
+        "difficulty": -0.040119047619047624,
+        "margin": 0.24603174603174602
+      }
     },
     {
       "rank": 23,
@@ -214,7 +324,12 @@
       "record": "10–3",
       "gamesPlayed": 13,
       "score": 25.651098901,
-      "scheduleQuality": 0.452014652
+      "scheduleQuality": 0.452014652,
+      "components": {
+        "result": 0.2692307692307692,
+        "difficulty": -0.04260073260073261,
+        "margin": 0.1282051282051282
+      }
     },
     {
       "rank": 24,
@@ -223,7 +338,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 24.4375,
-      "scheduleQuality": 0.443253968
+      "scheduleQuality": 0.443253968,
+      "components": {
+        "result": 0.25,
+        "difficulty": -0.05591269841269839,
+        "margin": 0.24206349206349206
+      }
     },
     {
       "rank": 25,
@@ -232,7 +352,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 23.330357143,
-      "scheduleQuality": 0.457936508
+      "scheduleQuality": 0.457936508,
+      "components": {
+        "result": 0.25,
+        "difficulty": -0.05123015873015876,
+        "margin": 0.14484126984126985
+      }
     },
     {
       "rank": 26,
@@ -241,7 +366,12 @@
       "record": "9–4",
       "gamesPlayed": 13,
       "score": 22.870879121,
-      "scheduleQuality": 0.50952381
+      "scheduleQuality": 0.50952381,
+      "components": {
+        "result": 0.19230769230769232,
+        "difficulty": 0.0056776556776557,
+        "margin": 0.21428571428571427
+      }
     },
     {
       "rank": 27,
@@ -250,7 +380,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 22.475446429,
-      "scheduleQuality": 0.545386905
+      "scheduleQuality": 0.545386905,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.035386904761904765,
+        "margin": 0.21031746031746032
+      }
     },
     {
       "rank": 28,
@@ -259,7 +394,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 22.359375,
-      "scheduleQuality": 0.552926587
+      "scheduleQuality": 0.552926587,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.043759920634920624,
+        "margin": 0.1607142857142857
+      }
     },
     {
       "rank": 29,
@@ -268,7 +408,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 21.068452381,
-      "scheduleQuality": 0.550198413
+      "scheduleQuality": 0.550198413,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.04519841269841272,
+        "margin": 0.06746031746031746
+      }
     },
     {
       "rank": 30,
@@ -277,7 +422,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 20.476190476,
-      "scheduleQuality": 0.544642857
+      "scheduleQuality": 0.544642857,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.0404761904761905,
+        "margin": 0.05158730158730159
+      }
     },
     {
       "rank": 31,
@@ -286,7 +436,12 @@
       "record": "9–3",
       "gamesPlayed": 12,
       "score": 20.151785714,
-      "scheduleQuality": 0.399603175
+      "scheduleQuality": 0.399603175,
+      "components": {
+        "result": 0.25,
+        "difficulty": -0.09956349206349209,
+        "margin": 0.17460317460317457
+      }
     },
     {
       "rank": 32,
@@ -295,7 +450,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 19.186755952,
-      "scheduleQuality": 0.515625
+      "scheduleQuality": 0.515625,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.0014583333333333577,
+        "margin": 0.1607142857142857
+      }
     },
     {
       "rank": 33,
@@ -304,7 +464,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 17.972470238,
-      "scheduleQuality": 0.485069444
+      "scheduleQuality": 0.485069444,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.019097222222222227,
+        "margin": 0.18253968253968256
+      }
     },
     {
       "rank": 34,
@@ -313,7 +478,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 17.764880952,
-      "scheduleQuality": 0.516269841
+      "scheduleQuality": 0.516269841,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": 0.007103174603174616,
+        "margin": 0.0376984126984127
+      }
     },
     {
       "rank": 35,
@@ -322,7 +492,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 17.75297619,
-      "scheduleQuality": 0.473809524
+      "scheduleQuality": 0.473809524,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.030357142857142857,
+        "margin": 0.2242063492063492
+      }
     },
     {
       "rank": 36,
@@ -331,7 +506,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 17.366071429,
-      "scheduleQuality": 0.503174603
+      "scheduleQuality": 0.503174603,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.000992063492063484,
+        "margin": 0.05158730158730159
+      }
     },
     {
       "rank": 37,
@@ -340,7 +520,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 17.023809524,
-      "scheduleQuality": 0.488888889
+      "scheduleQuality": 0.488888889,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.011111111111111122,
+        "margin": 0.07936507936507937
+      }
     },
     {
       "rank": 38,
@@ -349,7 +534,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 16.87202381,
-      "scheduleQuality": 0.494047619
+      "scheduleQuality": 0.494047619,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.015119047619047615,
+        "margin": 0.08928571428571429
+      }
     },
     {
       "rank": 39,
@@ -358,7 +548,12 @@
       "record": "9–4",
       "gamesPlayed": 13,
       "score": 16.834530854,
-      "scheduleQuality": 0.439222316
+      "scheduleQuality": 0.439222316,
+      "components": {
+        "result": 0.19230769230769232,
+        "difficulty": -0.05539306846999153,
+        "margin": 0.11721611721611722
+      }
     },
     {
       "rank": 40,
@@ -367,7 +562,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 16.342261905,
-      "scheduleQuality": 0.468253968
+      "scheduleQuality": 0.468253968,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.030912698412698388,
+        "margin": 0.13293650793650794
+      }
     },
     {
       "rank": 41,
@@ -376,7 +576,12 @@
       "record": "9–4",
       "gamesPlayed": 13,
       "score": 16.047337278,
-      "scheduleQuality": 0.438067061
+      "scheduleQuality": 0.438067061,
+      "components": {
+        "result": 0.19230769230769232,
+        "difficulty": -0.06039447731755425,
+        "margin": 0.08974358974358974
+      }
     },
     {
       "rank": 42,
@@ -385,7 +590,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 15.474587912,
-      "scheduleQuality": 0.449145299
+      "scheduleQuality": 0.449145299,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.05002136752136752,
+        "margin": 0.1706349206349206
+      }
     },
     {
       "rank": 43,
@@ -394,7 +604,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 15.236492674,
-      "scheduleQuality": 0.458272283
+      "scheduleQuality": 0.458272283,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.0408943833943834,
+        "margin": 0.10912698412698411
+      }
     },
     {
       "rank": 44,
@@ -403,7 +618,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 14.020833333,
-      "scheduleQuality": 0.437301587
+      "scheduleQuality": 0.437301587,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.06186507936507938,
+        "margin": 0.13293650793650794
+      }
     },
     {
       "rank": 45,
@@ -412,7 +632,12 @@
       "record": "8–5",
       "gamesPlayed": 13,
       "score": 13.533601014,
-      "scheduleQuality": 0.499971823
+      "scheduleQuality": 0.499971823,
+      "components": {
+        "result": 0.11538461538461539,
+        "difficulty": 0.005356438433361519,
+        "margin": 0.10622710622710627
+      }
     },
     {
       "rank": 46,
@@ -421,7 +646,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 13.270833333,
-      "scheduleQuality": 0.452380952
+      "scheduleQuality": 0.452380952,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.05678571428571427,
+        "margin": 0.057539682539682536
+      }
     },
     {
       "rank": 47,
@@ -430,7 +660,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 12.984375,
-      "scheduleQuality": 0.531894841
+      "scheduleQuality": 0.531894841,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": 0.02272817460317462,
+        "margin": 0.19642857142857142
+      }
     },
     {
       "rank": 48,
@@ -439,7 +674,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 12.85782967,
-      "scheduleQuality": 0.427747253
+      "scheduleQuality": 0.427747253,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.07141941391941391,
+        "margin": 0.10317460317460318
+      }
     },
     {
       "rank": 49,
@@ -448,7 +688,12 @@
       "record": "8–4",
       "gamesPlayed": 12,
       "score": 11.99702381,
-      "scheduleQuality": 0.422222222
+      "scheduleQuality": 0.422222222,
+      "components": {
+        "result": 0.16666666666666666,
+        "difficulty": -0.07694444444444447,
+        "margin": 0.07341269841269842
+      }
     },
     {
       "rank": 50,
@@ -457,7 +702,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 9.318452381,
-      "scheduleQuality": 0.490079365
+      "scheduleQuality": 0.490079365,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.009087301587301583,
+        "margin": 0.11111111111111109
+      }
     },
     {
       "rank": 51,
@@ -466,7 +716,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 8.985119048,
-      "scheduleQuality": 0.485714286
+      "scheduleQuality": 0.485714286,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.023452380952380943,
+        "margin": 0.16071428571428573
+      }
     },
     {
       "rank": 52,
@@ -475,7 +730,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 8.753605769,
-      "scheduleQuality": 0.487786172
+      "scheduleQuality": 0.487786172,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.021380494505494497,
+        "margin": 0.1349206349206349
+      }
     },
     {
       "rank": 53,
@@ -484,7 +744,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 8.341517857,
-      "scheduleQuality": 0.485863095
+      "scheduleQuality": 0.485863095,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.023303571428571382,
+        "margin": 0.11706349206349208
+      }
     },
     {
       "rank": 54,
@@ -493,7 +758,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 7.830357143,
-      "scheduleQuality": 0.503968254
+      "scheduleQuality": 0.503968254,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": 0.004801587301587321,
+        "margin": -0.05753968253968255
+      }
     },
     {
       "rank": 55,
@@ -502,7 +772,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 7.735119048,
-      "scheduleQuality": 0.470634921
+      "scheduleQuality": 0.470634921,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.03853174603174602,
+        "margin": 0.15277777777777776
+      }
     },
     {
       "rank": 56,
@@ -511,7 +786,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 7.583333333,
-      "scheduleQuality": 0.475396825
+      "scheduleQuality": 0.475396825,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.034603174603174594,
+        "margin": 0.12301587301587302
+      }
     },
     {
       "rank": 57,
@@ -520,7 +800,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 7.37797619,
-      "scheduleQuality": 0.480952381
+      "scheduleQuality": 0.480952381,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.028214285714285702,
+        "margin": 0.07738095238095237
+      }
     },
     {
       "rank": 58,
@@ -529,7 +814,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 6.491071429,
-      "scheduleQuality": 0.449206349
+      "scheduleQuality": 0.449206349,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.04996031746031746,
+        "margin": 0.126984126984127
+      }
     },
     {
       "rank": 59,
@@ -538,7 +828,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 6.193452381,
-      "scheduleQuality": 0.46031746
+      "scheduleQuality": 0.46031746,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.03884920634920632,
+        "margin": 0.05158730158730159
+      }
     },
     {
       "rank": 60,
@@ -547,7 +842,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 4.910027473,
-      "scheduleQuality": 0.444474969
+      "scheduleQuality": 0.444474969,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.06469169719169719,
+        "margin": 0.09523809523809525
+      }
     },
     {
       "rank": 61,
@@ -556,7 +856,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 4.830357143,
-      "scheduleQuality": 0.444047619
+      "scheduleQuality": 0.444047619,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.0701190476190476,
+        "margin": 0.11706349206349205
+      }
     },
     {
       "rank": 62,
@@ -565,7 +870,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 3.892628205,
-      "scheduleQuality": 0.407417582
+      "scheduleQuality": 0.407417582,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.09174908424908423,
+        "margin": 0.1626984126984127
+      }
     },
     {
       "rank": 63,
@@ -574,7 +884,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 3.566163004,
-      "scheduleQuality": 0.421794872
+      "scheduleQuality": 0.421794872,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.08737179487179485,
+        "margin": 0.11904761904761905
+      }
     },
     {
       "rank": 64,
@@ -583,7 +898,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 3.514880952,
-      "scheduleQuality": 0.431746032
+      "scheduleQuality": 0.431746032,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.06742063492063492,
+        "margin": 0.01587301587301587
+      }
     },
     {
       "rank": 65,
@@ -592,7 +912,12 @@
       "record": "6–5",
       "gamesPlayed": 11,
       "score": 3.068181818,
-      "scheduleQuality": 0.469264069
+      "scheduleQuality": 0.469264069,
+      "components": {
+        "result": 0.045454545454545456,
+        "difficulty": -0.035281385281385295,
+        "margin": 0.0779220779220779
+      }
     },
     {
       "rank": 66,
@@ -601,7 +926,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 2.175595238,
-      "scheduleQuality": 0.43015873
+      "scheduleQuality": 0.43015873,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.06900793650793652,
+        "margin": -0.06547619047619048
+      }
     },
     {
       "rank": 67,
@@ -610,7 +940,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 1.87797619,
-      "scheduleQuality": 0.410714286
+      "scheduleQuality": 0.410714286,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.08845238095238096,
+        "margin": 0.011904761904761906
+      }
     },
     {
       "rank": 68,
@@ -619,7 +954,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 1.413690476,
-      "scheduleQuality": 0.511111111
+      "scheduleQuality": 0.511111111,
+      "components": {
+        "result": 0,
+        "difficulty": 0.006944444444444438,
+        "margin": 0.05952380952380953
+      }
     },
     {
       "rank": 69,
@@ -628,7 +968,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 1.404075092,
-      "scheduleQuality": 0.410347985
+      "scheduleQuality": 0.410347985,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.08881868131868133,
+        "margin": -0.01785714285714286
+      }
     },
     {
       "rank": 70,
@@ -637,7 +982,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 1.294642857,
-      "scheduleQuality": 0.5
+      "scheduleQuality": 0.5,
+      "components": {
+        "result": 0,
+        "difficulty": -0.004166666666666684,
+        "margin": 0.10714285714285715
+      }
     },
     {
       "rank": 71,
@@ -646,7 +996,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 1.12797619,
-      "scheduleQuality": 0.534126984
+      "scheduleQuality": 0.534126984,
+      "components": {
+        "result": 0,
+        "difficulty": 0.0249603174603175,
+        "margin": -0.049603174603174614
+      }
     },
     {
       "rank": 72,
@@ -655,7 +1010,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 0.717261905,
-      "scheduleQuality": 0.539087302
+      "scheduleQuality": 0.539087302,
+      "components": {
+        "result": 0,
+        "difficulty": 0.01908730158730156,
+        "margin": -0.04761904761904764
+      }
     },
     {
       "rank": 73,
@@ -664,7 +1024,12 @@
       "record": "7–5",
       "gamesPlayed": 12,
       "score": 0.6875,
-      "scheduleQuality": 0.403571429
+      "scheduleQuality": 0.403571429,
+      "components": {
+        "result": 0.08333333333333333,
+        "difficulty": -0.09559523809523805,
+        "margin": -0.03174603174603175
+      }
     },
     {
       "rank": 74,
@@ -673,7 +1038,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 0.50297619,
-      "scheduleQuality": 0.515079365
+      "scheduleQuality": 0.515079365,
+      "components": {
+        "result": 0,
+        "difficulty": 0.005912698412698439,
+        "margin": 0.003968253968253972
+      }
     },
     {
       "rank": 75,
@@ -682,7 +1052,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": 0.145833333,
-      "scheduleQuality": 0.505555556
+      "scheduleQuality": 0.505555556,
+      "components": {
+        "result": 0,
+        "difficulty": -0.0036111111111111205,
+        "margin": 0.02777777777777778
+      }
     },
     {
       "rank": 76,
@@ -691,7 +1066,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -2.164434524,
-      "scheduleQuality": 0.482291667
+      "scheduleQuality": 0.482291667,
+      "components": {
+        "result": 0,
+        "difficulty": -0.026874999999999993,
+        "margin": -0.009920634920634918
+      }
     },
     {
       "rank": 77,
@@ -700,7 +1080,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -2.462053571,
-      "scheduleQuality": 0.495386905
+      "scheduleQuality": 0.495386905,
+      "components": {
+        "result": 0,
+        "difficulty": -0.013779761904761906,
+        "margin": -0.09523809523809525
+      }
     },
     {
       "rank": 78,
@@ -709,7 +1094,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -2.991071429,
-      "scheduleQuality": 0.463888889
+      "scheduleQuality": 0.463888889,
+      "components": {
+        "result": 0,
+        "difficulty": -0.04027777777777779,
+        "margin": 0.001984126984126975
+      }
     },
     {
       "rank": 79,
@@ -718,7 +1108,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -3.735119048,
-      "scheduleQuality": 0.459920635
+      "scheduleQuality": 0.459920635,
+      "components": {
+        "result": 0,
+        "difficulty": -0.044246031746031755,
+        "margin": -0.02777777777777778
+      }
     },
     {
       "rank": 80,
@@ -727,7 +1122,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -3.960622711,
-      "scheduleQuality": 0.46504884
+      "scheduleQuality": 0.46504884,
+      "components": {
+        "result": 0,
+        "difficulty": -0.034951159951159966,
+        "margin": -0.08928571428571429
+      }
     },
     {
       "rank": 81,
@@ -736,7 +1136,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -3.983516484,
-      "scheduleQuality": 0.433791209
+      "scheduleQuality": 0.433791209,
+      "components": {
+        "result": 0,
+        "difficulty": -0.0662087912087912,
+        "margin": 0.06547619047619045
+      }
     },
     {
       "rank": 82,
@@ -745,7 +1150,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -4.348214286,
-      "scheduleQuality": 0.454761905
+      "scheduleQuality": 0.454761905,
+      "components": {
+        "result": 0,
+        "difficulty": -0.05440476190476189,
+        "margin": -0.017857142857142863
+      }
     },
     {
       "rank": 83,
@@ -754,7 +1164,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -4.433836996,
-      "scheduleQuality": 0.444017094
+      "scheduleQuality": 0.444017094,
+      "components": {
+        "result": 0,
+        "difficulty": -0.05514957264957263,
+        "margin": -0.01984126984126983
+      }
     },
     {
       "rank": 84,
@@ -763,7 +1178,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -4.550595238,
-      "scheduleQuality": 0.43452381
+      "scheduleQuality": 0.43452381,
+      "components": {
+        "result": 0,
+        "difficulty": -0.06464285714285714,
+        "margin": 0.019841269841269844
+      }
     },
     {
       "rank": 85,
@@ -772,7 +1192,12 @@
       "record": "6–7",
       "gamesPlayed": 13,
       "score": -4.615437447,
-      "scheduleQuality": 0.501208087
+      "scheduleQuality": 0.501208087,
+      "components": {
+        "result": -0.038461538461538464,
+        "difficulty": 0.006592702169625251,
+        "margin": -0.08424908424908426
+      }
     },
     {
       "rank": 86,
@@ -781,7 +1206,12 @@
       "record": "5–6",
       "gamesPlayed": 11,
       "score": -4.63961039,
-      "scheduleQuality": 0.502164502
+      "scheduleQuality": 0.502164502,
+      "components": {
+        "result": -0.045454545454545456,
+        "difficulty": 0.003073593073593092,
+        "margin": -0.021645021645021655
+      }
     },
     {
       "rank": 87,
@@ -790,7 +1220,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -5.598214286,
-      "scheduleQuality": 0.432539683
+      "scheduleQuality": 0.432539683,
+      "components": {
+        "result": 0,
+        "difficulty": -0.07662698412698411,
+        "margin": 0.009920634920634922
+      }
     },
     {
       "rank": 88,
@@ -799,7 +1234,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -5.62202381,
-      "scheduleQuality": 0.416666667
+      "scheduleQuality": 0.416666667,
+      "components": {
+        "result": 0,
+        "difficulty": -0.08249999999999998,
+        "margin": 0.037698412698412696
+      }
     },
     {
       "rank": 89,
@@ -808,7 +1248,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -5.979166667,
-      "scheduleQuality": 0.420634921
+      "scheduleQuality": 0.420634921,
+      "components": {
+        "result": 0,
+        "difficulty": -0.07853174603174602,
+        "margin": -0.0059523809523809685
+      }
     },
     {
       "rank": 90,
@@ -817,7 +1262,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -9.87202381,
-      "scheduleQuality": 0.492857143
+      "scheduleQuality": 0.492857143,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.021309523809523792,
+        "margin": 0.003968253968253972
+      }
     },
     {
       "rank": 91,
@@ -826,7 +1276,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -9.931547619,
-      "scheduleQuality": 0.510714286
+      "scheduleQuality": 0.510714286,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.003452380952380938,
+        "margin": -0.08928571428571429
+      }
     },
     {
       "rank": 92,
@@ -835,7 +1290,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -9.967261905,
-      "scheduleQuality": 0.492857143
+      "scheduleQuality": 0.492857143,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.006309523809523793,
+        "margin": -0.07738095238095238
+      }
     },
     {
       "rank": 93,
@@ -844,7 +1304,12 @@
       "record": "6–6",
       "gamesPlayed": 12,
       "score": -10.619047619,
-      "scheduleQuality": 0.351587302
+      "scheduleQuality": 0.351587302,
+      "components": {
+        "result": 0,
+        "difficulty": -0.14674603174603176,
+        "margin": 0.0257936507936508
+      }
     },
     {
       "rank": 94,
@@ -853,7 +1318,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -10.657738095,
-      "scheduleQuality": 0.486111111
+      "scheduleQuality": 0.486111111,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.023055555555555565,
+        "margin": -0.03968253968253967
+      }
     },
     {
       "rank": 95,
@@ -862,7 +1332,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -11.242445055,
-      "scheduleQuality": 0.475854701
+      "scheduleQuality": 0.475854701,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.023311965811965804,
+        "margin": -0.07738095238095238
+      }
     },
     {
       "rank": 96,
@@ -871,7 +1346,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -11.336309524,
-      "scheduleQuality": 0.473809524
+      "scheduleQuality": 0.473809524,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.02535714285714283,
+        "margin": -0.07341269841269842
+      }
     },
     {
       "rank": 97,
@@ -880,7 +1360,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -11.390625,
-      "scheduleQuality": 0.484672619
+      "scheduleQuality": 0.484672619,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.024494047619047613,
+        "margin": -0.08134920634920634
+      }
     },
     {
       "rank": 98,
@@ -889,7 +1374,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -12.229166667,
-      "scheduleQuality": 0.446428571
+      "scheduleQuality": 0.446428571,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.05273809523809523,
+        "margin": 0.003968253968253979
+      }
     },
     {
       "rank": 99,
@@ -898,7 +1388,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -12.247767857,
-      "scheduleQuality": 0.453720238
+      "scheduleQuality": 0.453720238,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.045446428571428554,
+        "margin": -0.03373015873015873
+      }
     },
     {
       "rank": 100,
@@ -907,7 +1402,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -12.949404762,
-      "scheduleQuality": 0.455952381
+      "scheduleQuality": 0.455952381,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.05321428571428569,
+        "margin": -0.041666666666666664
+      }
     },
     {
       "rank": 101,
@@ -916,7 +1416,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -13.092261905,
-      "scheduleQuality": 0.427380952
+      "scheduleQuality": 0.427380952,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.07178571428571423,
+        "margin": 0.041666666666666664
+      }
     },
     {
       "rank": 102,
@@ -925,7 +1430,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -13.925595238,
-      "scheduleQuality": 0.445634921
+      "scheduleQuality": 0.445634921,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.05353174603174602,
+        "margin": -0.10515873015873016
+      }
     },
     {
       "rank": 103,
@@ -934,7 +1444,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -15.024553571,
-      "scheduleQuality": 0.556498016
+      "scheduleQuality": 0.556498016,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": 0.04649801587301585,
+        "margin": -0.12301587301587298
+      }
     },
     {
       "rank": 104,
@@ -943,7 +1458,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -15.800595238,
-      "scheduleQuality": 0.40952381
+      "scheduleQuality": 0.40952381,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.08964285714285714,
+        "margin": -0.049603174603174593
+      }
     },
     {
       "rank": 105,
@@ -952,7 +1472,12 @@
       "record": "5–8",
       "gamesPlayed": 13,
       "score": -15.892857143,
-      "scheduleQuality": 0.460805861
+      "scheduleQuality": 0.460805861,
+      "components": {
+        "result": -0.11538461538461539,
+        "difficulty": -0.043040293040293026,
+        "margin": -0.07509157509157509
+      }
     },
     {
       "rank": 106,
@@ -961,7 +1486,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -16.33110119,
-      "scheduleQuality": 0.537847222
+      "scheduleQuality": 0.537847222,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": 0.028680555555555553,
+        "margin": -0.12103174603174603
+      }
     },
     {
       "rank": 107,
@@ -970,7 +1500,12 @@
       "record": "5–7",
       "gamesPlayed": 12,
       "score": -16.469551282,
-      "scheduleQuality": 0.401556777
+      "scheduleQuality": 0.401556777,
+      "components": {
+        "result": -0.08333333333333333,
+        "difficulty": -0.09260989010989011,
+        "margin": -0.07936507936507936
+      }
     },
     {
       "rank": 108,
@@ -979,7 +1514,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -18.485119048,
-      "scheduleQuality": 0.51547619
+      "scheduleQuality": 0.51547619,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": 0.00630952380952382,
+        "margin": -0.15277777777777776
+      }
     },
     {
       "rank": 109,
@@ -988,7 +1528,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -18.49702381,
-      "scheduleQuality": 0.479365079
+      "scheduleQuality": 0.479365079,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.024801587301587297,
+        "margin": 0.001984126984126986
+      }
     },
     {
       "rank": 110,
@@ -997,7 +1542,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -18.593005952,
-      "scheduleQuality": 0.496577381
+      "scheduleQuality": 0.496577381,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.012589285714285706,
+        "margin": -0.06547619047619048
+      }
     },
     {
       "rank": 111,
@@ -1006,7 +1556,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -19.843005952,
-      "scheduleQuality": 0.503720238
+      "scheduleQuality": 0.503720238,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.005446428571428565,
+        "margin": -0.18452380952380953
+      }
     },
     {
       "rank": 112,
@@ -1015,7 +1570,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -20.145833333,
-      "scheduleQuality": 0.470634921
+      "scheduleQuality": 0.470634921,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.028531746031746016,
+        "margin": -0.08928571428571429
+      }
     },
     {
       "rank": 113,
@@ -1024,7 +1584,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -20.348214286,
-      "scheduleQuality": 0.466666667
+      "scheduleQuality": 0.466666667,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.022500000000000003,
+        "margin": -0.1329365079365079
+      }
     },
     {
       "rank": 114,
@@ -1033,7 +1598,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -20.884672619,
-      "scheduleQuality": 0.471577381
+      "scheduleQuality": 0.471577381,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.03758928571428571,
+        "margin": -0.09325396825396824
+      }
     },
     {
       "rank": 115,
@@ -1042,7 +1612,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -22.913690476,
-      "scheduleQuality": 0.442460317
+      "scheduleQuality": 0.442460317,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.056706349206349226,
+        "margin": -0.13293650793650794
+      }
     },
     {
       "rank": 116,
@@ -1051,7 +1626,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -23.146577381,
-      "scheduleQuality": 0.566418651
+      "scheduleQuality": 0.566418651,
+      "components": {
+        "result": -0.25,
+        "difficulty": 0.05725198412698412,
+        "margin": -0.1626984126984127
+      }
     },
     {
       "rank": 117,
@@ -1060,7 +1640,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -23.663690476,
-      "scheduleQuality": 0.427777778
+      "scheduleQuality": 0.427777778,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.08138888888888883,
+        "margin": -0.059523809523809514
+      }
     },
     {
       "rank": 118,
@@ -1069,7 +1654,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -24.074404762,
-      "scheduleQuality": 0.429761905
+      "scheduleQuality": 0.429761905,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.06940476190476187,
+        "margin": -0.14682539682539683
+      }
     },
     {
       "rank": 119,
@@ -1078,7 +1668,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -24.226190476,
-      "scheduleQuality": 0.420634921
+      "scheduleQuality": 0.420634921,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.07936507936507936,
+        "margin": -0.10714285714285714
+      }
     },
     {
       "rank": 120,
@@ -1087,7 +1682,12 @@
       "record": "4–8",
       "gamesPlayed": 12,
       "score": -25.889880952,
-      "scheduleQuality": 0.398809524
+      "scheduleQuality": 0.398809524,
+      "components": {
+        "result": -0.16666666666666666,
+        "difficulty": -0.10035714285714287,
+        "margin": -0.1130952380952381
+      }
     },
     {
       "rank": 121,
@@ -1096,7 +1696,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -27.145833333,
-      "scheduleQuality": 0.522619048
+      "scheduleQuality": 0.522619048,
+      "components": {
+        "result": -0.25,
+        "difficulty": 0.01345238095238098,
+        "margin": -0.21031746031746032
+      }
     },
     {
       "rank": 122,
@@ -1105,7 +1710,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -28.24702381,
-      "scheduleQuality": 0.51031746
+      "scheduleQuality": 0.51031746,
+      "components": {
+        "result": -0.25,
+        "difficulty": 0.0011507936507936568,
+        "margin": -0.2222222222222222
+      }
     },
     {
       "rank": 123,
@@ -1114,7 +1724,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -30.503891941,
-      "scheduleQuality": 0.450702076
+      "scheduleQuality": 0.450702076,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.03846459096459096,
+        "margin": -0.17460317460317462
+      }
     },
     {
       "rank": 124,
@@ -1123,7 +1738,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -31.157738095,
-      "scheduleQuality": 0.453571429
+      "scheduleQuality": 0.453571429,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.04559523809523807,
+        "margin": -0.18253968253968256
+      }
     },
     {
       "rank": 125,
@@ -1132,7 +1752,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -31.230082418,
-      "scheduleQuality": 0.464194139
+      "scheduleQuality": 0.464194139,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.04497252747252747,
+        "margin": -0.1904761904761905
+      }
     },
     {
       "rank": 126,
@@ -1141,7 +1766,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -31.366071429,
-      "scheduleQuality": 0.447619048
+      "scheduleQuality": 0.447619048,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.05154761904761903,
+        "margin": -0.16666666666666666
+      }
     },
     {
       "rank": 127,
@@ -1150,7 +1780,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -32.355082418,
-      "scheduleQuality": 0.428876679
+      "scheduleQuality": 0.428876679,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.07028998778998778,
+        "margin": -0.13888888888888887
+      }
     },
     {
       "rank": 128,
@@ -1159,7 +1794,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -32.690705128,
-      "scheduleQuality": 0.428449328
+      "scheduleQuality": 0.428449328,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.08071733821733823,
+        "margin": -0.10912698412698411
+      }
     },
     {
       "rank": 129,
@@ -1168,7 +1808,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -33.836309524,
-      "scheduleQuality": 0.416269841
+      "scheduleQuality": 0.416269841,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.08289682539682537,
+        "margin": -0.17460317460317462
+      }
     },
     {
       "rank": 130,
@@ -1177,7 +1822,12 @@
       "record": "3–9",
       "gamesPlayed": 12,
       "score": -35.318452381,
-      "scheduleQuality": 0.385714286
+      "scheduleQuality": 0.385714286,
+      "components": {
+        "result": -0.25,
+        "difficulty": -0.10345238095238095,
+        "margin": -0.1706349206349206
+      }
     },
     {
       "rank": 131,
@@ -1186,7 +1836,12 @@
       "record": "2–10",
       "gamesPlayed": 12,
       "score": -36.308836996,
-      "scheduleQuality": 0.499175824
+      "scheduleQuality": 0.499175824,
+      "components": {
+        "result": -0.3333333333333333,
+        "difficulty": 0.0000091575091575082,
+        "margin": -0.1984126984126984
+      }
     },
     {
       "rank": 132,
@@ -1195,7 +1850,12 @@
       "record": "2–10",
       "gamesPlayed": 12,
       "score": -39.344551282,
-      "scheduleQuality": 0.472985348
+      "scheduleQuality": 0.472985348,
+      "components": {
+        "result": -0.3333333333333333,
+        "difficulty": -0.026181318681318674,
+        "margin": -0.2698412698412698
+      }
     },
     {
       "rank": 133,
@@ -1204,7 +1864,12 @@
       "record": "2–10",
       "gamesPlayed": 12,
       "score": -41.574404762,
-      "scheduleQuality": 0.439285714
+      "scheduleQuality": 0.439285714,
+      "components": {
+        "result": -0.3333333333333333,
+        "difficulty": -0.05988095238095235,
+        "margin": -0.25
+      }
     },
     {
       "rank": 134,
@@ -1213,7 +1878,12 @@
       "record": "2–10",
       "gamesPlayed": 12,
       "score": -44.111034799,
-      "scheduleQuality": 0.402289377
+      "scheduleQuality": 0.402289377,
+      "components": {
+        "result": -0.3333333333333333,
+        "difficulty": -0.09687728937728939,
+        "margin": -0.23412698412698416
+      }
     },
     {
       "rank": 135,
@@ -1222,7 +1892,12 @@
       "record": "1–11",
       "gamesPlayed": 12,
       "score": -48.575320513,
-      "scheduleQuality": 0.457051282
+      "scheduleQuality": 0.457051282,
+      "components": {
+        "result": -0.4166666666666667,
+        "difficulty": -0.04211538461538462,
+        "margin": -0.25
+      }
     },
     {
       "rank": 136,
@@ -1231,7 +1906,12 @@
       "record": "1–11",
       "gamesPlayed": 12,
       "score": -49.12797619,
-      "scheduleQuality": 0.45515873
+      "scheduleQuality": 0.45515873,
+      "components": {
+        "result": -0.4166666666666667,
+        "difficulty": -0.034007936507936515,
+        "margin": -0.3273809523809524
+      }
     },
     {
       "rank": 137,
@@ -1240,7 +1920,12 @@
       "record": "1–11",
       "gamesPlayed": 12,
       "score": -49.729166667,
-      "scheduleQuality": 0.453968254
+      "scheduleQuality": 0.453968254,
+      "components": {
+        "result": -0.4166666666666667,
+        "difficulty": -0.04519841269841274,
+        "margin": -0.3115079365079365
+      }
     },
     {
       "rank": 138,
@@ -1249,7 +1934,12 @@
       "record": "1–11",
       "gamesPlayed": 12,
       "score": -51.008928571,
-      "scheduleQuality": 0.424206349
+      "scheduleQuality": 0.424206349,
+      "components": {
+        "result": -0.4166666666666667,
+        "difficulty": -0.07496031746031746,
+        "margin": -0.24801587301587302
+      }
     }
   ],
   "conference": {

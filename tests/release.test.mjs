@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import test from 'node:test';
+import { prepare, rank, rankAggregates } from '../public/model.mjs';
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'));
 const keys = (value, fields) => assert.deepEqual(Object.keys(value).sort(), fields.split(' ').sort());
@@ -34,7 +35,7 @@ test('the public JSON contains season, team, conference and CFP summaries only',
   assert.equal(data.rankings.length, 138);
   const byTeam = new Map();
   for (const [index, row] of data.rankings.entries()) {
-    keys(row, 'rank team conference record gamesPlayed score scheduleQuality');
+    keys(row, 'rank team conference record gamesPlayed score scheduleQuality components');
     assert.equal(row.rank, index + 1);
     assert.equal(typeof row.team, 'string');
     assert.equal(typeof row.conference, 'string');
@@ -42,6 +43,8 @@ test('the public JSON contains season, team, conference and CFP summaries only',
     assert.equal(row.gamesPlayed, row.record.split('–').map(Number).reduce((a, b) => a + b));
     assert.ok(Number.isFinite(row.score));
     assert.ok(Number.isFinite(row.scheduleQuality));
+    keys(row.components, 'result difficulty margin');
+    for (const component of Object.values(row.components)) assert.ok(Number.isFinite(component) && Math.abs(component) <= 0.5);
     byTeam.set(row.team, row.rank);
   }
   assert.equal(byTeam.size, data.rankings.length);
@@ -75,3 +78,36 @@ test('the public JSON contains season, team, conference and CFP summaries only',
   assert.equal(boise.officialRank, null);
   assert.equal(boise.officialSeed, 12);
 });
+
+test('public scoring restores the published defaults and recalculates the ranking for other weights', () => {
+  const data = read('public/seasons/2026-summary.json');
+  const initial = rankAggregates(data.rankings, data.weights);
+  assert.deepEqual(initial.map(row => [row.team, row.rank, Number(row.score.toFixed(9))]),
+    data.rankings.map(row => [row.team, row.rank, row.score]));
+  const adjusted = rankAggregates(data.rankings, { results: 0, opponents: 0, margin: 0 });
+  assert.equal(adjusted.length, data.rankings.length);
+  assert.ok(adjusted.every(row => row.score === 0));
+  assert.deepEqual(adjusted.map(row => row.team),
+    data.rankings.map(row => row.team).sort((a, b) => a.localeCompare(b, 'en')));
+});
+
+test('public scoring matches the private game-level calculation across weight settings',
+  { skip: !process.env.CFB_SNAPSHOT }, () => {
+    const data = read('public/seasons/2026-summary.json');
+    const snapshot = read(process.env.CFB_SNAPSHOT);
+    const prepared = prepare(snapshot);
+    const cases = [data.weights];
+    for (const results of [0, 12, 50, 100]) {
+      for (const opponents of [0, 25, 100]) {
+        for (const margin of [0, 40, 100]) cases.push({ results, opponents, margin });
+      }
+    }
+    for (const weights of cases) {
+      const expected = rank(snapshot, prepared, weights);
+      const actual = rankAggregates(data.rankings, weights);
+      assert.deepEqual(actual.map(row => row.team), expected.map(row => snapshot.teams[row.id][0]), JSON.stringify(weights));
+      for (const [index, row] of actual.entries()) {
+        assert.ok(Math.abs(row.score - expected[index].score) < 1e-10, `${row.team} at ${JSON.stringify(weights)}`);
+      }
+    }
+  });
